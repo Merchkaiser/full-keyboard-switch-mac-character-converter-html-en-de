@@ -1,5 +1,0 @@
-Release 1.0.0
-- English Shopify-ready HTML product page
-- German Shopify-ready HTML product page
-- Complete character mapping reference
-- Standalone README, license and changelog material for each publication package

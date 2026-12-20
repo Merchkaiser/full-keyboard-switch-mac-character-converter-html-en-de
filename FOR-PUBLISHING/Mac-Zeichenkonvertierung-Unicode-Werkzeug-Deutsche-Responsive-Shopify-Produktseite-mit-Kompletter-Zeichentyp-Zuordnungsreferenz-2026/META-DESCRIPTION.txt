@@ -1,1 +1,0 @@
-Mac-Text in Kapitälchen, hochgestellte Zeichen, tiefgestellte Zeichen, mathematische Zeichen, Script, Fraktur, Doublestruck, Sans-serif, Monospace und Fullwidth-Unicode über ein schwebendes macOS-Menü wandeln.

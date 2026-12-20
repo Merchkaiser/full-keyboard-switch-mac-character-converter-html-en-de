@@ -1,3 +1,0 @@
-Version: 1.0.0
-Release title: Mac-Zeichenkonvertierung Unicode-Werkzeug 1.0.0
-Release description: Deutsche, veröffentlichungsfertige HTML-Produktseite und vollständige Unicode-Zeichenzuordnungsreferenz für macOS-Textkonvertierungsabläufe.

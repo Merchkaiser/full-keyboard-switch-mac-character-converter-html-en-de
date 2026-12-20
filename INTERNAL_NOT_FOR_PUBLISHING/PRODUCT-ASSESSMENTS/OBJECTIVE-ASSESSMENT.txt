@@ -1,3 +1,0 @@
-Scope: A responsive English and German HTML product pair based on the supplied macOS character-conversion materials.
-Verified in packaging environment: directory structure, HTML file count, mobile CSS media rule, and language isolation.
-Not verified: live macOS compilation, Accessibility permission behavior, CGEventTap interception, Swift UI rendering, and Keyboard Maestro macro execution.
