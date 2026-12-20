@@ -1,0 +1,5 @@
+Date: 2026-12-20
+Source: User-attached character mapping and macOS conversion script materials.
+Packaging action: The source mapping reference was reproduced for EN and DE product folders.
+Packaging note: HTML is presentation and publication packaging only; no JavaScript or external runtime dependency was embedded.
+Live macOS validation: Not available in this Linux environment.
