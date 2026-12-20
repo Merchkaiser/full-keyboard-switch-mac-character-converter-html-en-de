@@ -1,0 +1,1686 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mac Character Conversion: One Floating Menu for Unicode Text Styles</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f4f6f8;color:#17191c}main{max-width:1120px;margin:0 auto;padding:24px}.hero{border:1px solid #dde2e7;border-radius:18px;background:#fff;padding:48px 28px}.eyebrow{color:#08735f;font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:.78rem}h1{font-size:clamp(2.2rem,7vw,5rem);line-height:.98;margin:14px 0 20px;max-width:900px}h2{font-size:clamp(1.5rem,4vw,2.2rem);margin:38px 0 12px}h3{margin:0 0 8px}.lead{font-size:clamp(1.05rem,2.3vw,1.28rem);line-height:1.6;max-width:820px}.nav{position:sticky;top:8px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;background:rgba(255,255,255,.96);border:1px solid #dde2e7;border-radius:12px;padding:8px}.nav a{color:#08735f;text-decoration:none;font-weight:750;padding:8px;border-radius:8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card,section{background:#fff;border:1px solid #dde2e7;border-radius:12px;padding:18px}section{margin:12px 0}.preview{display:block;font-size:1.45rem;overflow-wrap:anywhere;margin:10px 0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #dde2e7;padding:10px;text-align:left;vertical-align:top}th{background:#eaf5f1}pre{max-height:520px;overflow:auto;border-radius:10px;background:#111827;color:#f8fafc;padding:16px}code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:.82rem;white-space:pre}.cta{background:#08735f;color:#fff;border-radius:16px;padding:24px}.cta h2{margin-top:0}.footer{color:#697177;font-size:.85rem;margin:24px 0}details{margin:12px 0;border:1px solid #dde2e7;border-radius:12px;background:#fff}summary{cursor:pointer;padding:14px;font-weight:800}details .detail-body{padding:0 14px 14px}@media(max-width:680px){main{padding:12px}.hero{padding:28px 16px}.grid{grid-template-columns:1fr}.nav{top:4px}.nav a{font-size:.88rem}}
+</style></head><body><main>
+<header class="hero"><div class="eyebrow">macOS Unicode Text Conversion</div><h1>Turn Any Keyboard Text Into Any Character Style</h1><p class="lead">A local macOS utility with a floating mapping menu, global shortcuts, conflict-safe mapping selection and exact character-style definitions.</p></header>
+<nav class="nav" aria-label="Navigation"><a href="#n1">What it is</a><a href="#n2">How it works</a><a href="#n3">Character styles</a><a href="#n4">Use cases</a><a href="#n5">Complete source</a></nav>
+<section id="n1"><h2>What it does</h2><p>Convert letters and numbers into a broad set of Unicode character styles while using one normal keyboard layout.</p></section>
+<section id="n2"><h2>How it works</h2><p>Run the script, open the floating menu, enable mappings and type normally. The utility converts characters at the keyboard event level.</p></section>
+<section id="n3"><h2>Character styles</h2><div class="grid"><article class="card"><h3>Small Caps</h3><span class="preview">ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘꞯʀꜱᴛᴜᴠᴡxʏᴢ</span><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ</p></article><article class="card"><h3>Superscript</h3><span class="preview">ᴬᴮꟲᴰᴱꟳᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾꟴᴿᵀᵁⱽᵂ ⁰¹²³⁴⁵⁶⁷⁸⁹</span><p>Uppercase letters and numbers</p></article><article class="card"><h3>Mathematical</h3><span class="preview">𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙</span><p>Regular, italic and bold-italic</p></article><article class="card"><h3>Script</h3><span class="preview">𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩</span><p>Regular and bold</p></article><article class="card"><h3>Fraktur</h3><span class="preview">𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ</span><p>Regular and bold</p></article><article class="card"><h3>Monospace</h3><span class="preview">𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉</span><p>Consistent character width</p></article></div></section>
+<section id="n4"><h2>Use cases</h2><p>Create stylized names, headings, labels, formulas, social text and compact references directly as you type.</p></section>
+<details id="n5"><summary>Complete source</summary><div class="detail-body"><p>Copy-ready source</p>
+<h3>Full Keyboard Switch - KM PWL Part - Many Options - via Source File - Active TIL Cancelled or Timeout or Mac-Off - 11_12_26_01_03_86105.txt</h3><pre><code># ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄
+# Macro : ★★★ **FULL-KEYBOARD-SWITCH** ⸺ TIL CANCELLED or TIMED-OUT or MAC-OFF ★★★
+# ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄
+
+# ⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤ ★INFOS★ ⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤
+
+##### ꜱᴄʀɪᴘᴛ ɪɢɴᴏʀᴇꜱ ᴇᴠᴇʀʏᴛʜ &gt; ᴛʜᴀᴛ ᴅᴏᴇꜱɴᴛ ʜᴀᴠᴇ &gt; ᴄᴏʀʀᴇᴄᴛ ᴍᴀᴘᴘɪɴɢ ##### 
+##### ᴄᴏʀʀᴇᴄᴛ ᴍᴀᴘᴘɪɴɢ ᴇxᴀᴍᴘʟᴇ : &quot; ⎣012:::::₀₁₂⎤ &quot; ##### 
+
+# ⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤ ★SCRIPT★ ⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤
+
+/bin/zsh &lt;&lt;&#x27;━━━━━━━━━━━━━━━━━━━EOF.1.━━━━━━━━━━━━━━━━━━━&#x27;
+set -e
+setopt EXTENDED_GLOB
+
+MappingSources____must__INPUT__CONTAINER_File__AnyContainer_AnyTextFile__CBoard_hereDirect_KMv_path__MultiOK__Dynam=$(/bin/cat &lt;&lt;&#x27;&quot;&quot;&quot;&quot;&quot;&quot;&quot;&quot;&#x27;
+
+CBoard
+
+&quot;&quot;&quot;&quot;&quot;&quot;&quot;&quot;
+)
+LinesToMapContain____optional__INPUT__CBoard_hereDirect_KMv_path__MultiOK__Dynam=$(/bin/cat &lt;&lt;&#x27;&quot;&quot;&quot;&quot;&quot;&quot;&quot;&quot;&#x27;
+
+X
+
+&quot;&quot;&quot;&quot;&quot;&quot;&quot;&quot;
+)
+MapLineStart____must__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=&quot;⎣&quot;
+MapLineSeparator____must__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=&quot;:::::&quot;
+MapLineEnd____must__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=&quot;⎤&quot;
+
+TimeoutSeconds____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=3600
+ToggleMenuShortcut____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=&quot;Shift+Ctrl+Opt+Cmd+1&quot;
+QuitShortcut____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=&quot;Shift+Ctrl+Opt+Cmd+2&quot;
+RerunCancels____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo=&quot;Yes&quot;
+OpenMenuOnStart____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo=&quot;Yes&quot;
+AutoEnableOnStart____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo=&quot;No&quot;
+
+ButtonText____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=&quot;Ⓚ&quot;
+ButtonWidth____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=48
+ButtonHeight____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=28
+ButtonFontSize____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=13
+ButtonCornerRadius____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=6
+ButtonOpacity____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=0.90
+ButtonEdgeOffset____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=0
+ButtonVerticalPosition____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=0.50
+ButtonActiveColor____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=&quot;#1A8C73&quot;
+ButtonIdleColor____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=&quot;#596166&quot;
+ButtonTextColor____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=&quot;#FFFFFF&quot;
+
+MenuWidth____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=420
+MenuMaxHeightRatio____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=0.68
+MenuCornerRadius____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=12
+MenuOpacity____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=0.96
+MenuRowHeight____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=38
+
+
+# ≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏ +++ EXECUTION +++ ≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏
+
+ms=&quot;$MappingSources____must__INPUT__CONTAINER_File__AnyContainer_AnyTextFile__CBoard_hereDirect_KMv_path__MultiOK__Dynam&quot;
+fl=&quot;$LinesToMapContain____optional__INPUT__CBoard_hereDirect_KMv_path__MultiOK__Dynam&quot;
+mb=&quot;$MapLineStart____must__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam&quot;
+sp=&quot;$MapLineSeparator____must__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam&quot;
+me=&quot;$MapLineEnd____must__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam&quot;
+to=&quot;$TimeoutSeconds____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam&quot;
+qs=&quot;$QuitShortcut____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam&quot;
+ts=&quot;$ToggleMenuShortcut____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam&quot;
+rc=&quot;$RerunCancels____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo&quot;
+om=&quot;$OpenMenuOnStart____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo&quot;
+ae=&quot;$AutoEnableOnStart____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo&quot;
+bt=&quot;$ButtonText____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam&quot;
+bw=&quot;$ButtonWidth____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam&quot;
+bh=&quot;$ButtonHeight____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam&quot;
+bf=&quot;$ButtonFontSize____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam&quot;
+br=&quot;$ButtonCornerRadius____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam&quot;
+bo=&quot;$ButtonOpacity____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam&quot;
+be=&quot;$ButtonEdgeOffset____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam&quot;
+bv=&quot;$ButtonVerticalPosition____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam&quot;
+ba=&quot;$ButtonActiveColor____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam&quot;
+bi=&quot;$ButtonIdleColor____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam&quot;
+bc=&quot;$ButtonTextColor____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam&quot;
+mw=&quot;$MenuWidth____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam&quot;
+mh=&quot;$MenuMaxHeightRatio____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam&quot;
+mr=&quot;$MenuCornerRadius____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam&quot;
+mo=&quot;$MenuOpacity____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam&quot;
+my=&quot;$MenuRowHeight____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam&quot;
+
+trm() {
+    local v=&quot;$1&quot;
+    v=&quot;${v##[[:space:]]#}&quot;
+    v=&quot;${v%%[[:space:]]#}&quot;
+    printf &#x27;%s&#x27; &quot;$v&quot;
+}
+
+ep() {
+    local p=&quot;$1&quot;
+    p=&quot;${p/#\~/$HOME}&quot;
+    printf &#x27;%s&#x27; &quot;$p&quot;
+}
+
+rkm() {
+    local k=&quot;$1&quot;
+    local val=&quot;&quot;
+    if val=$(/usr/bin/printenv &quot;KMVAR_${k}&quot; 2&gt;/dev/null); then
+        printf &#x27;%s&#x27; &quot;$val&quot;
+    elif val=$(/usr/bin/printenv &quot;$k&quot; 2&gt;/dev/null); then
+        printf &#x27;%s&#x27; &quot;$val&quot;
+    fi
+}
+
+rv() {
+    local raw=&quot;$1&quot;
+    local t
+    t=$(trm &quot;$raw&quot;)
+    case &quot;$t&quot; in
+        hereDirect=*)
+            printf &#x27;%s&#x27; &quot;${t#hereDirect=}&quot;
+            ;;
+        CBoard|\$MapFromClipboard)
+            /usr/bin/pbpaste 2&gt;/dev/null || true
+            ;;
+        KMv=*)
+            rkm &quot;${t#KMv=}&quot;
+            ;;
+        \$KMVAR_*)
+            rkm &quot;${t#\$}&quot;
+            ;;
+        path=*|\$MappingSourcePath=*)
+            local fp
+            fp=$(ep &quot;${t#*=}&quot;)
+            [[ -f &quot;$fp&quot; ]] &amp;&amp; /bin/cat &quot;$fp&quot; 2&gt;/dev/null || true
+            ;;
+        /*|~/*|./*|../*)
+            local fp
+            fp=$(ep &quot;$t&quot;)
+            if [[ -f &quot;$fp&quot; ]]; then
+                /bin/cat &quot;$fp&quot; 2&gt;/dev/null || true
+            else
+                printf &#x27;%s&#x27; &quot;$t&quot;
+            fi
+            ;;
+        *)
+            printf &#x27;%s&#x27; &quot;$t&quot;
+            ;;
+    esac
+}
+
+rb() {
+    local v
+    v=$(trm &quot;$(rv &quot;$1&quot;)&quot;)
+    [[ &quot;$v&quot; == &quot;Yes&quot; ]] &amp;&amp; printf &#x27;1&#x27; || printf &#x27;0&#x27;
+}
+
+mb=$(rv &quot;$mb&quot;)
+sp=$(rv &quot;$sp&quot;)
+me=$(rv &quot;$me&quot;)
+to=$(trm &quot;$(rv &quot;$to&quot;)&quot;)
+qs=$(trm &quot;$(rv &quot;$qs&quot;)&quot;)
+ts=$(trm &quot;$(rv &quot;$ts&quot;)&quot;)
+rc=$(rb &quot;$rc&quot;)
+om=$(rb &quot;$om&quot;)
+ae=$(rb &quot;$ae&quot;)
+bt=$(rv &quot;$bt&quot;)
+bw=$(trm &quot;$(rv &quot;$bw&quot;)&quot;)
+bh=$(trm &quot;$(rv &quot;$bh&quot;)&quot;)
+bf=$(trm &quot;$(rv &quot;$bf&quot;)&quot;)
+br=$(trm &quot;$(rv &quot;$br&quot;)&quot;)
+bo=$(trm &quot;$(rv &quot;$bo&quot;)&quot;)
+be=$(trm &quot;$(rv &quot;$be&quot;)&quot;)
+bv=$(trm &quot;$(rv &quot;$bv&quot;)&quot;)
+ba=$(trm &quot;$(rv &quot;$ba&quot;)&quot;)
+bi=$(trm &quot;$(rv &quot;$bi&quot;)&quot;)
+bc=$(trm &quot;$(rv &quot;$bc&quot;)&quot;)
+mw=$(trm &quot;$(rv &quot;$mw&quot;)&quot;)
+mh=$(trm &quot;$(rv &quot;$mh&quot;)&quot;)
+mr=$(trm &quot;$(rv &quot;$mr&quot;)&quot;)
+mo=$(trm &quot;$(rv &quot;$mo&quot;)&quot;)
+my=$(trm &quot;$(rv &quot;$my&quot;)&quot;)
+
+[[ &quot;$qs&quot; == &quot;X&quot; ]] &amp;&amp; qs=&quot;&quot;
+[[ &quot;$ts&quot; == &quot;X&quot; ]] &amp;&amp; ts=&quot;&quot;
+
+rf() {
+    local raw=&quot;$1&quot;
+    local line t tk res
+    local -a tks out
+    out=()
+    while IFS= read -r line || [[ -n &quot;$line&quot; ]]; do
+        t=$(trm &quot;$line&quot;)
+        [[ -z &quot;$t&quot; || &quot;$t&quot; == &quot;X&quot; ]] &amp;&amp; continue
+        t=&quot;${t//‖/╏}&quot;
+        tks=(&quot;${(@s:╏:)t}&quot;)
+        for tk in &quot;${tks[@]}&quot;; do
+            tk=$(trm &quot;$tk&quot;)
+            [[ -z &quot;$tk&quot; || &quot;$tk&quot; == &quot;X&quot; ]] &amp;&amp; continue
+            res=$(rv &quot;$tk&quot;)
+            while IFS= read -r rline || [[ -n &quot;$rline&quot; ]]; do
+                rline=$(trm &quot;$rline&quot;)
+                [[ -n &quot;$rline&quot; &amp;&amp; &quot;$rline&quot; != &quot;X&quot; ]] &amp;&amp; out+=(&quot;$rline&quot;)
+            done &lt;&lt;&lt; &quot;$res&quot;
+        done
+    done &lt;&lt;&lt; &quot;$raw&quot;
+    printf &#x27;%s&#x27; &quot;${(j:,:)out}&quot;
+}
+
+rm_src() {
+    local raw=&quot;$1&quot;
+    local line t tk fp f
+    local -a tks
+    while IFS= read -r line || [[ -n &quot;$line&quot; ]]; do
+        t=$(trm &quot;$line&quot;)
+        [[ -z &quot;$t&quot; ]] &amp;&amp; continue
+
+        if [[ -n &quot;$mb&quot; &amp;&amp; -n &quot;$sp&quot; &amp;&amp; -n &quot;$me&quot; &amp;&amp; &quot;$t&quot; == *&quot;$mb&quot;* &amp;&amp; &quot;$t&quot; == *&quot;$sp&quot;* &amp;&amp; &quot;$t&quot; == *&quot;$me&quot;* ]]; then
+            printf &#x27;%s\n&#x27; &quot;$line&quot;
+            continue
+        fi
+
+        t=&quot;${t//‖/╏}&quot;
+        tks=(&quot;${(@s:╏:)t}&quot;)
+        for tk in &quot;${tks[@]}&quot;; do
+            tk=$(trm &quot;$tk&quot;)
+            [[ -z &quot;$tk&quot; ]] &amp;&amp; continue
+            case &quot;$tk&quot; in
+                hereDirect=*)
+                    printf &#x27;%s\n&#x27; &quot;${tk#hereDirect=}&quot;
+                    ;;
+                CBoard|\$MapFromClipboard)
+                    /usr/bin/pbpaste 2&gt;/dev/null || true
+                    printf &#x27;\n&#x27;
+                    ;;
+                KMv=*)
+                    rkm &quot;${tk#KMv=}&quot;
+                    printf &#x27;\n&#x27;
+                    ;;
+                \$KMVAR_*)
+                    rkm &quot;${tk#\$}&quot;
+                    printf &#x27;\n&#x27;
+                    ;;
+                path=*|\$MappingSourcePath=*)
+                    fp=$(ep &quot;${tk#*=}&quot;)
+                    if [[ -f &quot;$fp&quot; ]]; then
+                        /bin/cat &quot;$fp&quot; 2&gt;/dev/null || true
+                        printf &#x27;\n&#x27;
+                    elif [[ -d &quot;$fp&quot; ]]; then
+                        for f in &quot;$fp&quot;/*(N.); do
+                            /bin/cat &quot;$f&quot; 2&gt;/dev/null || true
+                            printf &#x27;\n&#x27;
+                        done
+                    fi
+                    ;;
+                /*|~/*|./*|../*)
+                    fp=$(ep &quot;$tk&quot;)
+                    if [[ -f &quot;$fp&quot; ]]; then
+                        /bin/cat &quot;$fp&quot; 2&gt;/dev/null || true
+                        printf &#x27;\n&#x27;
+                    elif [[ -d &quot;$fp&quot; ]]; then
+                        for f in &quot;$fp&quot;/*(N.); do
+                            /bin/cat &quot;$f&quot; 2&gt;/dev/null || true
+                            printf &#x27;\n&#x27;
+                        done
+                    else
+                        printf &#x27;%s\n&#x27; &quot;$tk&quot;
+                    fi
+                    ;;
+                *)
+                    printf &#x27;%s\n&#x27; &quot;$tk&quot;
+                    ;;
+            esac
+        done
+    done &lt;&lt;&lt; &quot;$raw&quot;
+}
+
+mf=$(mktemp &quot;${TMPDIR:-/tmp}/kb-switch-map.XXXXXX&quot;)
+cf=$(mktemp &quot;${TMPDIR:-/tmp}/kb-switch-cfg.XXXXXX&quot;)
+
+rm_src &quot;$ms&quot; &gt; &quot;$mf&quot;
+lf=$(rf &quot;$fl&quot;)
+
+{
+    printf &#x27;timeout=%s\n&#x27; &quot;${to:-3600}&quot;
+    printf &#x27;quitShortcut=%s\n&#x27; &quot;$qs&quot;
+    printf &#x27;toggleMenuShortcut=%s\n&#x27; &quot;$ts&quot;
+    printf &#x27;rerunCancels=%s\n&#x27; &quot;$rc&quot;
+    printf &#x27;openMenuOnStart=%s\n&#x27; &quot;$om&quot;
+    printf &#x27;autoEnableOnStart=%s\n&#x27; &quot;$ae&quot;
+    printf &#x27;buttonText=%s\n&#x27; &quot;${bt:-ᴀʙᴄ}&quot;
+    printf &#x27;buttonWidth=%s\n&#x27; &quot;${bw:-48}&quot;
+    printf &#x27;buttonHeight=%s\n&#x27; &quot;${bh:-28}&quot;
+    printf &#x27;buttonFontSize=%s\n&#x27; &quot;${bf:-13}&quot;
+    printf &#x27;buttonCornerRadius=%s\n&#x27; &quot;${br:-6}&quot;
+    printf &#x27;buttonOpacity=%s\n&#x27; &quot;${bo:-0.90}&quot;
+    printf &#x27;buttonEdgeOffset=%s\n&#x27; &quot;${be:-0}&quot;
+    printf &#x27;buttonVerticalPosition=%s\n&#x27; &quot;${bv:-0.50}&quot;
+    printf &#x27;buttonActiveColor=%s\n&#x27; &quot;${ba:-#1A8C73}&quot;
+    printf &#x27;buttonIdleColor=%s\n&#x27; &quot;${bi:-#596166}&quot;
+    printf &#x27;buttonTextColor=%s\n&#x27; &quot;${bc:-#FFFFFF}&quot;
+    printf &#x27;menuWidth=%s\n&#x27; &quot;${mw:-420}&quot;
+    printf &#x27;menuMaxHeightRatio=%s\n&#x27; &quot;${mh:-0.68}&quot;
+    printf &#x27;menuCornerRadius=%s\n&#x27; &quot;${mr:-12}&quot;
+    printf &#x27;menuOpacity=%s\n&#x27; &quot;${mo:-0.96}&quot;
+    printf &#x27;menuRowHeight=%s\n&#x27; &quot;${my:-38}&quot;
+} &gt; &quot;$cf&quot;
+
+bd=&quot;$HOME/Library/Application Support/Character Conversion&quot;
+ap=&quot;$bd/Character Conversion.app&quot;
+bn=&quot;$ap/Contents/MacOS/CharacterConversion&quot;
+hf=&quot;$bd/build.sha256&quot;
+
+sc=$(/bin/cat &lt;&lt;&#x27;SWIFT&#x27;
+import AppKit
+import ApplicationServices
+import Darwin
+
+// ━━━━━━━━━━━━━━━━━━━ ARGUMENTS &amp; CONFIG ━━━━━━━━━━━━━━━━━━━
+
+let args = CommandLine.arguments
+guard args.count == 7 else { exit(1) }
+
+let lineFilters = args[1].replacingOccurrences(of: &quot;&amp;&amp;&amp;&quot;, with: &quot;,&quot;)
+    .components(separatedBy: &quot;,&quot;)
+    .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+    .filter { !$0.isEmpty }
+let mappingStart = args[2]
+let mappingSeparator = args[3]
+let mappingEnd = args[4]
+let mappingSourceArg = args[5]
+let configFileArg = args[6]
+
+guard !mappingStart.isEmpty, !mappingSeparator.isEmpty, !mappingEnd.isEmpty else { exit(1) }
+
+var cfg = [String: String]()
+if FileManager.default.fileExists(atPath: configFileArg),
+   let cfgText = try? String(contentsOfFile: configFileArg, encoding: .utf8) {
+    try? FileManager.default.removeItem(atPath: configFileArg)
+    for line in cfgText.components(separatedBy: .newlines) {
+        guard let eq = line.firstIndex(of: &quot;=&quot;) else { continue }
+        let k = String(line[..&lt;eq])
+        let v = String(line[line.index(after: eq)...])
+        cfg[k] = v
+    }
+}
+
+func cfgDouble(_ k: String, _ d: Double) -&gt; Double {
+    guard let s = cfg[k], let v = Double(s), v.isFinite else { return d }
+    return v
+}
+
+func cfgCGFloat(_ k: String, _ d: CGFloat) -&gt; CGFloat {
+    CGFloat(cfgDouble(k, Double(d)))
+}
+
+func cfgBool(_ k: String, _ d: Bool) -&gt; Bool {
+    guard let s = cfg[k] else { return d }
+    return s == &quot;1&quot; || s.lowercased() == &quot;yes&quot; || s.lowercased() == &quot;true&quot;
+}
+
+func parseColor(_ hex: String?, fallback: NSColor) -&gt; NSColor {
+    guard var s = hex?.trimmingCharacters(in: .whitespacesAndNewlines), !s.isEmpty else { return fallback }
+    if s.hasPrefix(&quot;#&quot;) { s.removeFirst() }
+    guard s.count == 6 || s.count == 8, let val = UInt64(s, radix: 16) else { return fallback }
+    if s.count == 6 {
+        let r = CGFloat((val &gt;&gt; 16) &amp; 0xFF) / 255.0
+        let g = CGFloat((val &gt;&gt; 8) &amp; 0xFF) / 255.0
+        let b = CGFloat(val &amp; 0xFF) / 255.0
+        return NSColor(red: r, green: g, blue: b, alpha: 1)
+    } else {
+        let r = CGFloat((val &gt;&gt; 24) &amp; 0xFF) / 255.0
+        let g = CGFloat((val &gt;&gt; 16) &amp; 0xFF) / 255.0
+        let b = CGFloat((val &gt;&gt; 8) &amp; 0xFF) / 255.0
+        let a = CGFloat(val &amp; 0xFF) / 255.0
+        return NSColor(red: r, green: g, blue: b, alpha: a)
+    }
+}
+
+let timeout = cfgDouble(&quot;timeout&quot;, 3600)
+let rerunCancels = cfgBool(&quot;rerunCancels&quot;, true)
+let openMenuOnStart = cfgBool(&quot;openMenuOnStart&quot;, false)
+let autoEnableOnStart = cfgBool(&quot;autoEnableOnStart&quot;, true)
+let quitShortcutSpec = cfg[&quot;quitShortcut&quot;] ?? &quot;&quot;
+let toggleMenuShortcutSpec = cfg[&quot;toggleMenuShortcut&quot;] ?? &quot;&quot;
+
+let indicatorText = cfg[&quot;buttonText&quot;] ?? &quot;ᴀʙᴄ&quot;
+let indicatorWidth = cfgCGFloat(&quot;buttonWidth&quot;, 48)
+let indicatorHeight = cfgCGFloat(&quot;buttonHeight&quot;, 28)
+let indicatorFontSize = cfgCGFloat(&quot;buttonFontSize&quot;, 13)
+let indicatorCornerRadius = cfgCGFloat(&quot;buttonCornerRadius&quot;, 6)
+let indicatorOpacity = cfgCGFloat(&quot;buttonOpacity&quot;, 0.90)
+let indicatorEdgeOffset = cfgCGFloat(&quot;buttonEdgeOffset&quot;, 0)
+let indicatorVerticalPosition = cfgCGFloat(&quot;buttonVerticalPosition&quot;, 0.50)
+let indicatorBackgroundColor = parseColor(cfg[&quot;buttonActiveColor&quot;], fallback: NSColor(red: 0.10, green: 0.55, blue: 0.45, alpha: 1))
+let indicatorIdleBackgroundColor = parseColor(cfg[&quot;buttonIdleColor&quot;], fallback: NSColor(red: 0.35, green: 0.38, blue: 0.40, alpha: 1))
+let indicatorTextColor = parseColor(cfg[&quot;buttonTextColor&quot;], fallback: NSColor(red: 1, green: 1, blue: 1, alpha: 1))
+
+let menuWidth = cfgCGFloat(&quot;menuWidth&quot;, 420)
+let menuMaxHeightRatio = cfgCGFloat(&quot;menuMaxHeightRatio&quot;, 0.68)
+let menuCornerRadius = cfgCGFloat(&quot;menuCornerRadius&quot;, 12)
+let menuOpacity = cfgCGFloat(&quot;menuOpacity&quot;, 0.96)
+let menuRowHeight = cfgCGFloat(&quot;menuRowHeight&quot;, 38)
+
+// ━━━━━━━━━━━━━━━━━━━ TOGGLE / RERUN LOCK ━━━━━━━━━━━━━━━━━━━
+
+let fd = open(
+    NSTemporaryDirectory() + &quot;keyboard-small-character-conversion.lock&quot;,
+    O_CREAT | O_RDWR | O_NOFOLLOW, 0o600
+)
+
+guard fd &gt;= 0 else { exit(1) }
+
+var lock = flock()
+lock.l_type = Int16(F_WRLCK)
+lock.l_whence = Int16(SEEK_SET)
+lock.l_start = 0
+lock.l_len = 0
+
+var waitAttempts = 0
+while fcntl(fd, F_SETLK, &amp;lock) == -1 {
+    guard errno == EACCES || errno == EAGAIN else { exit(1) }
+
+    var owner = lock
+    guard fcntl(fd, F_GETLK, &amp;owner) != -1 else { exit(1) }
+
+    if owner.l_type == Int16(F_UNLCK) { continue }
+
+    guard owner.l_pid &gt; 0 else { exit(1) }
+    guard kill(owner.l_pid, SIGTERM) == 0 || errno == ESRCH else { exit(1) }
+
+    if rerunCancels {
+        if FileManager.default.fileExists(atPath: mappingSourceArg) {
+            try? FileManager.default.removeItem(atPath: mappingSourceArg)
+        }
+        exit(0)
+    }
+
+    waitAttempts += 1
+    if waitAttempts &gt; 100 { exit(1) }
+    usleep(20_000)
+}
+
+// ━━━━━━━━━━━━━━━━━━━ SESSION ━━━━━━━━━━━━━━━━━━━
+
+guard timeout.isFinite, timeout &gt; 0,
+      let session = CGSessionCopyCurrentDictionary() as? [String: Any],
+      session[kCGSessionOnConsoleKey] as? Bool == true else { exit(0) }
+
+let app = NSApplication.shared
+app.setActivationPolicy(.accessory)
+
+for notification in [
+    NSWorkspace.sessionDidResignActiveNotification,
+    NSWorkspace.willPowerOffNotification,
+    NSWorkspace.willSleepNotification,
+    NSWorkspace.screensDidSleepNotification
+] {
+    _ = NSWorkspace.shared.notificationCenter.addObserver(
+        forName: notification, object: nil, queue: .main
+    ) { _ in exit(0) }
+}
+
+_ = DistributedNotificationCenter.default().addObserver(
+    forName: Notification.Name(&quot;com.apple.screenIsLocked&quot;),
+    object: nil, queue: .main
+) { _ in exit(0) }
+
+// ━━━━━━━━━━━━━━━━━━━ KEYBOARD SHORTCUT PARSER ━━━━━━━━━━━━━━━━━━━
+
+struct HotkeySpec {
+    let keyCode: Int64
+    let modifiers: CGEventFlags
+}
+
+let keyCodeMap: [String: Int64] = [
+    &quot;a&quot;: 0, &quot;s&quot;: 1, &quot;d&quot;: 2, &quot;f&quot;: 3, &quot;h&quot;: 4, &quot;g&quot;: 5, &quot;z&quot;: 6, &quot;x&quot;: 7, &quot;c&quot;: 8, &quot;v&quot;: 9,
+    &quot;b&quot;: 11, &quot;q&quot;: 12, &quot;w&quot;: 13, &quot;e&quot;: 14, &quot;r&quot;: 15, &quot;y&quot;: 16, &quot;t&quot;: 17, &quot;1&quot;: 18, &quot;2&quot;: 19,
+    &quot;3&quot;: 20, &quot;4&quot;: 21, &quot;6&quot;: 22, &quot;5&quot;: 23, &quot;=&quot;: 24, &quot;9&quot;: 25, &quot;7&quot;: 26, &quot;-&quot;: 27, &quot;8&quot;: 28,
+    &quot;0&quot;: 29, &quot;]&quot;: 30, &quot;o&quot;: 31, &quot;u&quot;: 32, &quot;[&quot;: 33, &quot;i&quot;: 34, &quot;p&quot;: 35, &quot;return&quot;: 36, &quot;enter&quot;: 36,
+    &quot;l&quot;: 37, &quot;j&quot;: 38, &quot;&#x27;&quot;: 39, &quot;k&quot;: 40, &quot;;&quot;: 41, &quot;\\&quot;: 42, &quot;,&quot;: 43, &quot;/&quot;: 44, &quot;n&quot;: 45,
+    &quot;m&quot;: 46, &quot;.&quot;: 47, &quot;tab&quot;: 48, &quot;space&quot;: 49, &quot;`&quot;: 50, &quot;delete&quot;: 51, &quot;backspace&quot;: 51,
+    &quot;esc&quot;: 53, &quot;escape&quot;: 53, &quot;f17&quot;: 64, &quot;f18&quot;: 79, &quot;f19&quot;: 80, &quot;f20&quot;: 90,
+    &quot;f5&quot;: 96, &quot;f6&quot;: 97, &quot;f7&quot;: 98, &quot;f3&quot;: 99, &quot;f8&quot;: 100, &quot;f9&quot;: 101, &quot;f11&quot;: 103,
+    &quot;f13&quot;: 105, &quot;f16&quot;: 106, &quot;f14&quot;: 107, &quot;f10&quot;: 109, &quot;f12&quot;: 111, &quot;f15&quot;: 113,
+    &quot;home&quot;: 115, &quot;pageup&quot;: 116, &quot;forwarddelete&quot;: 117, &quot;f4&quot;: 118, &quot;end&quot;: 119,
+    &quot;f2&quot;: 120, &quot;pagedown&quot;: 121, &quot;f1&quot;: 122, &quot;left&quot;: 123, &quot;right&quot;: 124, &quot;down&quot;: 125, &quot;up&quot;: 126
+]
+
+func parseHotkey(_ spec: String) -&gt; HotkeySpec? {
+    let trimmed = spec.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !trimmed.isEmpty, trimmed.uppercased() != &quot;X&quot; else { return nil }
+
+    let parts = trimmed
+        .replacingOccurrences(of: &quot;⌘&quot;, with: &quot;+cmd+&quot;)
+        .replacingOccurrences(of: &quot;⌥&quot;, with: &quot;+opt+&quot;)
+        .replacingOccurrences(of: &quot;⌃&quot;, with: &quot;+ctrl+&quot;)
+        .replacingOccurrences(of: &quot;⇧&quot;, with: &quot;+shift+&quot;)
+        .components(separatedBy: CharacterSet(charactersIn: &quot;+ &quot;))
+        .map { $0.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
+        .filter { !$0.isEmpty }
+
+    var mods = CGEventFlags()
+    var key: Int64? = nil
+
+    for part in parts {
+        switch part {
+        case &quot;cmd&quot;, &quot;command&quot;: mods.insert(.maskCommand)
+        case &quot;opt&quot;, &quot;option&quot;, &quot;alt&quot;: mods.insert(.maskAlternate)
+        case &quot;ctrl&quot;, &quot;control&quot;: mods.insert(.maskControl)
+        case &quot;shift&quot;: mods.insert(.maskShift)
+        default:
+            if let kc = keyCodeMap[part] {
+                key = kc
+            }
+        }
+    }
+
+    guard let finalKey = key else { return nil }
+    return HotkeySpec(keyCode: finalKey, modifiers: mods)
+}
+
+let quitHotkey = parseHotkey(quitShortcutSpec)
+let toggleMenuHotkey = parseHotkey(toggleMenuShortcutSpec)
+let relevantModMask: CGEventFlags = [.maskCommand, .maskAlternate, .maskControl, .maskShift]
+
+// ━━━━━━━━━━━━━━━━━━━ MAPPING PARSING ━━━━━━━━━━━━━━━━━━━
+
+let rawMappings: String
+if FileManager.default.fileExists(atPath: mappingSourceArg),
+   let fileText = try? String(contentsOfFile: mappingSourceArg, encoding: .utf8) {
+    rawMappings = fileText
+    try? FileManager.default.removeItem(atPath: mappingSourceArg)
+} else {
+    rawMappings = mappingSourceArg
+}
+
+func splitAtMarker(_ text: String, _ marker: String) -&gt; (String, String)? {
+    guard let range = text.range(of: marker) else { return nil }
+
+    let left = String(text[..&lt;range.lowerBound])
+    let right = String(text[range.upperBound...])
+
+    if let c = marker.first,
+       marker.allSatisfy({ $0 == c }),
+       left.last == c || right.first == c {
+        return nil
+    }
+
+    return (left, right)
+}
+
+struct MappingEntry {
+    let id: Int
+    let label: String
+    let preview: String
+    let pairs: [(Character, [UniChar])]
+    let sourceChars: Set&lt;Character&gt;
+    var isEnabled: Bool
+}
+
+func makePreview(_ original: String, _ replacement: String, maxChars: Int = 10) -&gt; String {
+    let oChars = Array(original)
+    let rChars = Array(replacement)
+    let oStr = oChars.count &gt; maxChars ? String(oChars.prefix(maxChars)) + &quot;…&quot; : original
+    let rStr = rChars.count &gt; maxChars ? String(rChars.prefix(maxChars)) + &quot;…&quot; : replacement
+    return &quot;\(oStr) → \(rStr) (\(oChars.count))&quot;
+}
+
+var entries = [MappingEntry]()
+
+for rawLine in rawMappings.components(separatedBy: .newlines) {
+    guard lineFilters.isEmpty || lineFilters.contains(where: { rawLine.contains($0) }) else { continue }
+
+    var cursor = rawLine.startIndex
+    var lineBlocks = [(prefix: String, body: String)]()
+
+    while cursor &lt; rawLine.endIndex,
+          let startRange = rawLine.range(of: mappingStart, range: cursor..&lt;rawLine.endIndex) {
+        let prefix = String(rawLine[cursor..&lt;startRange.lowerBound])
+        let afterStart = startRange.upperBound
+        guard let endRange = rawLine.range(of: mappingEnd, range: afterStart..&lt;rawLine.endIndex) else { break }
+        let body = String(rawLine[afterStart..&lt;endRange.lowerBound])
+        lineBlocks.append((prefix: prefix, body: body))
+        cursor = endRange.upperBound
+    }
+
+    let trailing = cursor &lt; rawLine.endIndex ? String(rawLine[cursor...]) : &quot;&quot;
+
+    for (blockIdx, block) in lineBlocks.enumerated() {
+        guard let (left, right) = splitAtMarker(block.body, mappingSeparator) else { continue }
+
+        let original = left.trimmingCharacters(in: .whitespaces)
+        let replacement = right.trimmingCharacters(in: .whitespaces)
+
+        guard !original.isEmpty, original.count == replacement.count else { continue }
+
+        var pairs = [(Character, [UniChar])]()
+        var sourceSet = Set&lt;Character&gt;()
+        pairs.reserveCapacity(original.count)
+        sourceSet.reserveCapacity(original.count)
+
+        for (a, b) in zip(original, replacement) {
+            pairs.append((a, Array(String(b).utf16)))
+            sourceSet.insert(a)
+        }
+
+        var rawLabel = block.prefix
+        if rawLabel.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &amp;&amp; blockIdx == lineBlocks.count - 1 {
+            rawLabel = trailing
+        }
+        let cleanedLabel = rawLabel
+            .trimmingCharacters(in: CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: &quot;:-—–|#•*[]()&quot;)))
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+
+        let preview = makePreview(original, replacement)
+        let finalLabel = cleanedLabel.isEmpty ? String(Array(replacement).prefix(12)) : cleanedLabel
+
+        entries.append(MappingEntry(
+            id: entries.count,
+            label: finalLabel,
+            preview: preview,
+            pairs: pairs,
+            sourceChars: sourceSet,
+            isEnabled: false
+        ))
+    }
+}
+
+guard !entries.isEmpty else {
+    NSLog(&quot;ERROR: No matching valid character mappings found.&quot;)
+    exit(1)
+}
+
+// ━━━━━━━━━━━━━━━━━━━ ACTIVE LOOKUP + CONFLICT ENGINE ━━━━━━━━━━━━━━━━━━━
+
+var asciiLookup = [[UniChar]?](repeating: nil, count: 128)
+var unicodeLookup = [Character: [UniChar]]()
+var occupiedChars = Set&lt;Character&gt;()
+var charOwner = [Character: String]()
+
+func rebuildActiveState() {
+    var nextAscii = [[UniChar]?](repeating: nil, count: 128)
+    var nextUnicode = [Character: [UniChar]]()
+    var nextOccupied = Set&lt;Character&gt;()
+    var nextOwner = [Character: String]()
+
+    for entry in entries where entry.isEnabled {
+        for (a, repUnits) in entry.pairs {
+            if let ascii = a.asciiValue, ascii &lt; 128 {
+                nextAscii[Int(ascii)] = repUnits
+            } else {
+                nextUnicode[a] = repUnits
+            }
+            nextOccupied.insert(a)
+            if nextOwner[a] == nil {
+                nextOwner[a] = entry.label
+            }
+        }
+    }
+
+    asciiLookup = nextAscii
+    unicodeLookup = nextUnicode
+    occupiedChars = nextOccupied
+    charOwner = nextOwner
+}
+
+func blockingReason(for entry: MappingEntry) -&gt; String? {
+    if entry.isEnabled { return nil }
+    if entry.sourceChars.isDisjoint(with: occupiedChars) { return nil }
+
+    var blockers = [String]()
+    var seen = Set&lt;String&gt;()
+    for ch in entry.sourceChars {
+        if let owner = charOwner[ch], !seen.contains(owner) {
+            seen.insert(owner)
+            blockers.append(owner)
+        }
+    }
+    return blockers.isEmpty ? &quot;Conflict&quot; : blockers.joined(separator: &quot;, &quot;)
+}
+
+if autoEnableOnStart {
+    var initialOccupied = Set&lt;Character&gt;()
+    for i in entries.indices {
+        if entries[i].sourceChars.isDisjoint(with: initialOccupied) {
+            entries[i].isEnabled = true
+            initialOccupied.formUnion(entries[i].sourceChars)
+        }
+    }
+}
+rebuildActiveState()
+
+// ━━━━━━━━━━━━━━━━━━━ FLOATING MENU UI ━━━━━━━━━━━━━━━━━━━
+
+final class FirstClickButton: NSButton {
+    override func acceptsFirstMouse(for event: NSEvent?) -&gt; Bool { true }
+}
+
+final class FlippedContentView: NSView {
+    override var isFlipped: Bool { true }
+}
+
+final class ClickableIndicatorView: NSView {
+    var onClick: (() -&gt; Void)?
+    override func acceptsFirstMouse(for event: NSEvent?) -&gt; Bool { true }
+    override func resetCursorRects() {
+        addCursorRect(bounds, cursor: .pointingHand)
+    }
+    override func mouseDown(with event: NSEvent) {
+        onClick?()
+    }
+}
+
+final class MappingRowView: NSView {
+    let entryIndex: Int
+    var onToggle: ((Int) -&gt; Void)?
+    private var isBlocked = false
+
+    private let dotView = NSView()
+    private let titleLabel = NSTextField(labelWithString: &quot;&quot;)
+    private let previewLabel = NSTextField(labelWithString: &quot;&quot;)
+    private let statusLabel = NSTextField(labelWithString: &quot;&quot;)
+
+    init(entry: MappingEntry, width: CGFloat) {
+        self.entryIndex = entry.id
+        super.init(frame: NSRect(x: 0, y: 0, width: width, height: menuRowHeight))
+        wantsLayer = true
+        layer?.cornerRadius = 7
+
+        dotView.wantsLayer = true
+        dotView.layer?.cornerRadius = 6
+        dotView.layer?.borderWidth = 1.5
+        dotView.translatesAutoresizingMaskIntoConstraints = false
+
+        titleLabel.stringValue = entry.label
+        titleLabel.font = .systemFont(ofSize: 12.5, weight: .semibold)
+        titleLabel.lineBreakMode = .byTruncatingTail
+        titleLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        titleLabel.translatesAutoresizingMaskIntoConstraints = false
+
+        previewLabel.stringValue = entry.preview
+        previewLabel.font = .monospacedSystemFont(ofSize: 11, weight: .regular)
+        previewLabel.textColor = .secondaryLabelColor
+        previewLabel.lineBreakMode = .byTruncatingTail
+        previewLabel.translatesAutoresizingMaskIntoConstraints = false
+
+        statusLabel.font = .systemFont(ofSize: 10.5, weight: .medium)
+        statusLabel.textColor = .tertiaryLabelColor
+        statusLabel.alignment = .right
+        statusLabel.lineBreakMode = .byTruncatingTail
+        statusLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
+        statusLabel.translatesAutoresizingMaskIntoConstraints = false
+
+        addSubview(dotView)
+        addSubview(titleLabel)
+        addSubview(previewLabel)
+        addSubview(statusLabel)
+
+        NSLayoutConstraint.activate([
+            heightAnchor.constraint(equalToConstant: menuRowHeight),
+            dotView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 10),
+            dotView.centerYAnchor.constraint(equalTo: centerYAnchor),
+            dotView.widthAnchor.constraint(equalToConstant: 12),
+            dotView.heightAnchor.constraint(equalToConstant: 12),
+
+            titleLabel.leadingAnchor.constraint(equalTo: dotView.trailingAnchor, constant: 10),
+            titleLabel.topAnchor.constraint(equalTo: topAnchor, constant: 4),
+            titleLabel.trailingAnchor.constraint(lessThanOrEqualTo: statusLabel.leadingAnchor, constant: -8),
+
+            previewLabel.leadingAnchor.constraint(equalTo: titleLabel.leadingAnchor),
+            previewLabel.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -4),
+            previewLabel.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -10),
+
+            statusLabel.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -10),
+            statusLabel.centerYAnchor.constraint(equalTo: titleLabel.centerYAnchor)
+        ])
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    override func acceptsFirstMouse(for event: NSEvent?) -&gt; Bool { true }
+
+    override func resetCursorRects() {
+        addCursorRect(bounds, cursor: isBlocked ? .arrow : .pointingHand)
+    }
+
+    func update(enabled: Bool, blockedBy: String?) {
+        isBlocked = (blockedBy != nil)
+
+        if enabled {
+            alphaValue = 1.0
+            layer?.backgroundColor = indicatorBackgroundColor.withAlphaComponent(0.16).cgColor
+            dotView.layer?.backgroundColor = indicatorBackgroundColor.cgColor
+            dotView.layer?.borderColor = indicatorBackgroundColor.cgColor
+            titleLabel.textColor = .labelColor
+            statusLabel.stringValue = &quot;ON&quot;
+            statusLabel.textColor = indicatorBackgroundColor
+            toolTip = &quot;Click to turn OFF&quot;
+        } else if let blocker = blockedBy {
+            alphaValue = 0.38
+            layer?.backgroundColor = NSColor.clear.cgColor
+            dotView.layer?.backgroundColor = NSColor.clear.cgColor
+            dotView.layer?.borderColor = NSColor.tertiaryLabelColor.cgColor
+            titleLabel.textColor = .secondaryLabelColor
+            statusLabel.stringValue = &quot;Blocked&quot;
+            statusLabel.textColor = .tertiaryLabelColor
+            toolTip = &quot;Unavailable — overlaps active mapping: \(blocker)&quot;
+        } else {
+            alphaValue = 1.0
+            layer?.backgroundColor = NSColor.clear.cgColor
+            dotView.layer?.backgroundColor = NSColor.clear.cgColor
+            dotView.layer?.borderColor = NSColor.secondaryLabelColor.cgColor
+            titleLabel.textColor = .labelColor
+            statusLabel.stringValue = &quot;&quot;
+            toolTip = &quot;Click to turn ON&quot;
+        }
+
+        window?.invalidateCursorRects(for: self)
+    }
+
+    override func mouseDown(with event: NSEvent) {
+        guard !isBlocked else { return }
+        onToggle?(entryIndex)
+    }
+}
+
+final class MappingMenuController: NSObject {
+    let panel: NSPanel
+    private let headerTitle = NSTextField(labelWithString: &quot;&quot;)
+    private let scrollView = NSScrollView()
+    private let docView = FlippedContentView()
+    private var rowViews = [MappingRowView]()
+    private var globalMouseMonitor: Any?
+    private var localKeyMonitor: Any?
+    private let onStateChanged: () -&gt; Void
+    private weak var anchorWindow: NSWindow?
+
+    init(anchorWindow: NSWindow, onStateChanged: @escaping () -&gt; Void) {
+        self.anchorWindow = anchorWindow
+        self.onStateChanged = onStateChanged
+
+        let initialRect = NSRect(x: 0, y: 0, width: menuWidth, height: 240)
+        panel = NSPanel(
+            contentRect: initialRect,
+            styleMask: [.borderless, .nonactivatingPanel],
+            backing: .buffered,
+            defer: false
+        )
+        super.init()
+
+        panel.level = .statusBar
+        panel.isOpaque = false
+        panel.backgroundColor = .clear
+        panel.alphaValue = menuOpacity
+        panel.hasShadow = true
+        panel.hidesOnDeactivate = false
+        panel.isMovableByWindowBackground = true
+        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
+
+        let bg = NSVisualEffectView(frame: initialRect)
+        bg.material = .hudWindow
+        bg.blendingMode = .behindWindow
+        bg.state = .active
+        bg.wantsLayer = true
+        bg.layer?.cornerRadius = menuCornerRadius
+        bg.layer?.masksToBounds = true
+        bg.layer?.borderWidth = 1
+        bg.layer?.borderColor = NSColor.separatorColor.withAlphaComponent(0.35).cgColor
+        panel.contentView = bg
+
+        let header = NSView()
+        header.translatesAutoresizingMaskIntoConstraints = false
+
+        headerTitle.font = .systemFont(ofSize: 12.5, weight: .semibold)
+        headerTitle.textColor = .labelColor
+        headerTitle.translatesAutoresizingMaskIntoConstraints = false
+
+        let clearBtn = FirstClickButton(title: &quot;All Off&quot;, target: self, action: #selector(turnAllOff))
+        clearBtn.bezelStyle = .inline
+        clearBtn.font = .systemFont(ofSize: 11, weight: .medium)
+        clearBtn.translatesAutoresizingMaskIntoConstraints = false
+
+        let quitBtn = FirstClickButton(title: &quot;Quit&quot;, target: self, action: #selector(quitApp))
+        quitBtn.bezelStyle = .inline
+        quitBtn.font = .systemFont(ofSize: 11, weight: .medium)
+        quitBtn.translatesAutoresizingMaskIntoConstraints = false
+
+        let closeBtn = FirstClickButton(title: &quot;✕&quot;, target: self, action: #selector(closeMenu))
+        closeBtn.bezelStyle = .inline
+        closeBtn.font = .systemFont(ofSize: 11, weight: .semibold)
+        closeBtn.translatesAutoresizingMaskIntoConstraints = false
+
+        header.addSubview(headerTitle)
+        header.addSubview(clearBtn)
+        header.addSubview(quitBtn)
+        header.addSubview(closeBtn)
+
+        let divider = NSView()
+        divider.wantsLayer = true
+        divider.layer?.backgroundColor = NSColor.separatorColor.withAlphaComponent(0.3).cgColor
+        divider.translatesAutoresizingMaskIntoConstraints = false
+
+        scrollView.hasVerticalScroller = true
+        scrollView.drawsBackground = false
+        scrollView.borderType = .noBorder
+        scrollView.autohidesScrollers = true
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+
+        let innerWidth = menuWidth - 20
+        var y: CGFloat = 6
+        for entry in entries {
+            let row = MappingRowView(entry: entry, width: innerWidth)
+            row.frame = NSRect(x: 10, y: y, width: innerWidth, height: menuRowHeight)
+            row.onToggle = { [weak self] idx in
+                self?.toggleEntry(at: idx)
+            }
+            docView.addSubview(row)
+            rowViews.append(row)
+            y += menuRowHeight + 4
+        }
+        docView.frame = NSRect(x: 0, y: 0, width: menuWidth, height: y + 4)
+        scrollView.documentView = docView
+
+        bg.addSubview(header)
+        bg.addSubview(divider)
+        bg.addSubview(scrollView)
+
+        NSLayoutConstraint.activate([
+            header.topAnchor.constraint(equalTo: bg.topAnchor),
+            header.leadingAnchor.constraint(equalTo: bg.leadingAnchor),
+            header.trailingAnchor.constraint(equalTo: bg.trailingAnchor),
+            header.heightAnchor.constraint(equalToConstant: 38),
+
+            headerTitle.leadingAnchor.constraint(equalTo: header.leadingAnchor, constant: 14),
+            headerTitle.centerYAnchor.constraint(equalTo: header.centerYAnchor),
+
+            closeBtn.trailingAnchor.constraint(equalTo: header.trailingAnchor, constant: -10),
+            closeBtn.centerYAnchor.constraint(equalTo: header.centerYAnchor),
+
+            quitBtn.trailingAnchor.constraint(equalTo: closeBtn.leadingAnchor, constant: -6),
+            quitBtn.centerYAnchor.constraint(equalTo: header.centerYAnchor),
+
+            clearBtn.trailingAnchor.constraint(equalTo: quitBtn.leadingAnchor, constant: -6),
+            clearBtn.centerYAnchor.constraint(equalTo: header.centerYAnchor),
+
+            divider.topAnchor.constraint(equalTo: header.bottomAnchor),
+            divider.leadingAnchor.constraint(equalTo: bg.leadingAnchor),
+            divider.trailingAnchor.constraint(equalTo: bg.trailingAnchor),
+            divider.heightAnchor.constraint(equalToConstant: 1),
+
+            scrollView.topAnchor.constraint(equalTo: divider.bottomAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: bg.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: bg.trailingAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: bg.bottomAnchor)
+        ])
+
+        refreshUI()
+    }
+
+    func toggleVisibility() {
+        if panel.isVisible {
+            closeMenu()
+        } else {
+            openMenu()
+        }
+    }
+
+    func openMenu() {
+        refreshUI()
+        let screen = NSScreen.screens.first(where: { NSMouseInRect(NSEvent.mouseLocation, $0.frame, false) })
+            ?? NSScreen.main
+            ?? NSScreen.screens.first
+
+        if let frame = screen?.visibleFrame {
+            let maxH = max(160, frame.height * min(max(menuMaxHeightRatio, 0.25), 0.90))
+            let desiredH = min(maxH, 39 + docView.frame.height + 6)
+            let rect = NSRect(
+                x: frame.midX - menuWidth / 2,
+                y: frame.midY - desiredH / 2,
+                width: menuWidth,
+                height: desiredH
+            )
+            panel.setFrame(rect, display: true)
+        }
+
+        panel.orderFrontRegardless()
+        installDismissMonitors()
+    }
+
+    @objc func closeMenu() {
+        panel.orderOut(nil)
+        removeDismissMonitors()
+    }
+
+    @objc private func turnAllOff() {
+        for i in entries.indices {
+            entries[i].isEnabled = false
+        }
+        rebuildActiveState()
+        refreshUI()
+        onStateChanged()
+    }
+
+    @objc private func quitApp() {
+        exit(0)
+    }
+
+    private func toggleEntry(at index: Int) {
+        guard entries.indices.contains(index) else { return }
+
+        if entries[index].isEnabled {
+            entries[index].isEnabled = false
+        } else {
+            guard entries[index].sourceChars.isDisjoint(with: occupiedChars) else {
+                refreshUI()
+                return
+            }
+            entries[index].isEnabled = true
+        }
+
+        rebuildActiveState()
+        refreshUI()
+        onStateChanged()
+    }
+
+    func refreshUI() {
+        let activeCount = entries.reduce(0) { $0 + ($1.isEnabled ? 1 : 0) }
+        headerTitle.stringValue = &quot;Mappings (\(activeCount)/\(entries.count) active)&quot;
+
+        for i in entries.indices {
+            let entry = entries[i]
+            let blocker = blockingReason(for: entry)
+            rowViews[i].update(enabled: entry.isEnabled, blockedBy: blocker)
+        }
+    }
+
+    private func installDismissMonitors() {
+        removeDismissMonitors()
+        globalMouseMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
+            guard let self = self, self.panel.isVisible else { return }
+            let loc = NSEvent.mouseLocation
+            if self.panel.frame.contains(loc) { return }
+            if let anchor = self.anchorWindow, anchor.frame.contains(loc) { return }
+            self.closeMenu()
+        }
+        localKeyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+            if event.keyCode == 53, let self = self, self.panel.isVisible {
+                self.closeMenu()
+                return nil
+            }
+            return event
+        }
+    }
+
+    private func removeDismissMonitors() {
+        if let m = globalMouseMonitor {
+            NSEvent.removeMonitor(m)
+            globalMouseMonitor = nil
+        }
+        if let m = localKeyMonitor {
+            NSEvent.removeMonitor(m)
+            localKeyMonitor = nil
+        }
+    }
+}
+
+// ━━━━━━━━━━━━━━━━━━━ INDICATOR (RIGHT-SIDE MENU BUTTON) ━━━━━━━━━━━━━━━━━━━
+
+let bounds = NSRect(x: 0, y: 0, width: indicatorWidth, height: indicatorHeight)
+
+let indicator = NSPanel(
+    contentRect: bounds,
+    styleMask: [.borderless, .nonactivatingPanel],
+    backing: .buffered,
+    defer: false
+)
+
+indicator.level = .statusBar
+indicator.isOpaque = false
+indicator.backgroundColor = .clear
+indicator.alphaValue = indicatorOpacity
+indicator.hasShadow = false
+indicator.hidesOnDeactivate = false
+indicator.ignoresMouseEvents = false
+indicator.isMovable = false
+indicator.collectionBehavior = [
+    .canJoinAllSpaces, .fullScreenAuxiliary,
+    .stationary, .ignoresCycle
+]
+
+let background = ClickableIndicatorView(frame: bounds)
+background.wantsLayer = true
+background.layer?.cornerRadius = indicatorCornerRadius
+background.layer?.masksToBounds = true
+indicator.contentView = background
+
+let label = NSTextField(labelWithString: indicatorText)
+label.font = .systemFont(ofSize: indicatorFontSize, weight: .semibold)
+label.textColor = indicatorTextColor
+label.alignment = .center
+label.translatesAutoresizingMaskIntoConstraints = false
+
+background.addSubview(label)
+
+NSLayoutConstraint.activate([
+    label.centerXAnchor.constraint(equalTo: background.centerXAnchor),
+    label.centerYAnchor.constraint(equalTo: background.centerYAnchor)
+])
+
+func updateIndicatorAppearance() {
+    let anyActive = entries.contains(where: { $0.isEnabled })
+    background.layer?.backgroundColor = (anyActive ? indicatorBackgroundColor : indicatorIdleBackgroundColor).cgColor
+}
+
+let menuController = MappingMenuController(anchorWindow: indicator) {
+    updateIndicatorAppearance()
+}
+
+background.onClick = {
+    menuController.toggleVisibility()
+}
+
+updateIndicatorAppearance()
+
+func positionIndicator() {
+    guard let frame = NSScreen.screens.first?.frame else { return }
+
+    let clamped = min(max(indicatorVerticalPosition, 0), 1)
+    indicator.setFrameOrigin(NSPoint(
+        x: frame.maxX - indicatorWidth - indicatorEdgeOffset,
+        y: frame.maxY - indicatorHeight - (frame.height - indicatorHeight) * clamped
+    ))
+}
+
+positionIndicator()
+
+_ = NotificationCenter.default.addObserver(
+    forName: NSApplication.didChangeScreenParametersNotification,
+    object: nil, queue: .main
+) { _ in positionIndicator() }
+
+indicator.orderFrontRegardless()
+
+// ━━━━━━━━━━━━━━━━━━━ LISTENER (SHORTCUTS + ZERO-ALLOC HOT PATH) ━━━━━━━━━━━━━━━━━━━
+
+var tap: CFMachPort?
+let tapBuffer = UnsafeMutablePointer&lt;UniChar&gt;.allocate(capacity: 32)
+
+let callback: CGEventTapCallBack = { _, type, event, _ in
+    if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
+        if let tap = tap { CGEvent.tapEnable(tap: tap, enable: true) }
+        return Unmanaged.passUnretained(event)
+    }
+
+    let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
+    let mods = event.flags.intersection(relevantModMask)
+
+    if let qh = quitHotkey, keyCode == qh.keyCode, mods == qh.modifiers {
+        DispatchQueue.main.async { exit(0) }
+        return nil
+    }
+
+    if let th = toggleMenuHotkey, keyCode == th.keyCode, mods == th.modifiers {
+        DispatchQueue.main.async { menuController.toggleVisibility() }
+        return nil
+    }
+
+    if !event.flags.intersection([.maskControl, .maskAlternate, .maskCommand]).isEmpty {
+        return Unmanaged.passUnretained(event)
+    }
+
+    var length = 0
+    event.keyboardGetUnicodeString(
+        maxStringLength: 32,
+        actualStringLength: &amp;length,
+        unicodeString: tapBuffer
+    )
+
+    guard length &gt; 0 else { return Unmanaged.passUnretained(event) }
+
+    if length == 1 {
+        let unit = tapBuffer[0]
+        if unit &lt; 128, let rep = asciiLookup[Int(unit)] {
+            if rep.count != 1 || rep[0] != unit {
+                rep.withUnsafeBufferPointer {
+                    event.keyboardSetUnicodeString(stringLength: $0.count, unicodeString: $0.baseAddress)
+                }
+            }
+            return Unmanaged.passUnretained(event)
+        }
+    }
+
+    if !unicodeLookup.isEmpty {
+        let text = String(decoding: UnsafeBufferPointer(start: tapBuffer, count: length), as: UTF16.self)
+        if text.count == 1, let ch = text.first, let rep = unicodeLookup[ch] {
+            rep.withUnsafeBufferPointer {
+                event.keyboardSetUnicodeString(stringLength: $0.count, unicodeString: $0.baseAddress)
+            }
+        }
+    }
+
+    return Unmanaged.passUnretained(event)
+}
+
+tap = CGEvent.tapCreate(
+    tap: .cgSessionEventTap,
+    place: .headInsertEventTap,
+    options: .defaultTap,
+    eventsOfInterest: 1 &lt;&lt; CGEventType.keyDown.rawValue,
+    callback: callback,
+    userInfo: nil
+)
+
+guard let activeTap = tap else {
+    _ = AXIsProcessTrustedWithOptions([
+        kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true
+    ] as CFDictionary)
+    exit(1)
+}
+
+CFRunLoopAddSource(
+    CFRunLoopGetCurrent(),
+    CFMachPortCreateRunLoopSource(nil, activeTap, 0),
+    .commonModes
+)
+
+CGEvent.tapEnable(tap: activeTap, enable: true)
+
+if openMenuOnStart {
+    DispatchQueue.main.async { menuController.openMenu() }
+}
+
+// ━━━━━━━━━━━━━━━━━━━ RUN + AUTO-EXIT ━━━━━━━━━━━━━━━━━━━
+
+DispatchQueue.main.asyncAfter(deadline: .now() + timeout) { exit(0) }
+
+app.run()
+SWIFT
+)
+
+ch=$(printf &#x27;%s&#x27; &quot;$sc&quot; | /usr/bin/shasum -a 256)
+
+if [[ ! -x &quot;$bn&quot; ]] || [[ ! -f &quot;$hf&quot; ]] || [[ &quot;$(&lt;&quot;$hf&quot;)&quot; != &quot;$ch&quot; ]]; then
+    mkdir -p &quot;$bd&quot; &quot;$ap/Contents/MacOS&quot;
+    bl=$(mktemp -d &quot;$bd/build.XXXXXX&quot;)
+    trap &#x27;rm -rf -- &quot;$bl&quot;&#x27; EXIT
+
+    printf &#x27;%s\n&#x27; &quot;$sc&quot; &gt; &quot;$bl/main.swift&quot;
+
+    cat &gt; &quot;$ap/Contents/Info.plist&quot; &lt;&lt;&#x27;PLIST&#x27;
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!DOCTYPE plist PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot; &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;&gt;
+&lt;plist version=&quot;1.0&quot;&gt;
+&lt;dict&gt;
+    &lt;key&gt;CFBundleIdentifier&lt;/key&gt;
+    &lt;string&gt;local.characterconversion&lt;/string&gt;
+    &lt;key&gt;CFBundleName&lt;/key&gt;
+    &lt;string&gt;Character Conversion&lt;/string&gt;
+    &lt;key&gt;CFBundleExecutable&lt;/key&gt;
+    &lt;string&gt;CharacterConversion&lt;/string&gt;
+    &lt;key&gt;CFBundlePackageType&lt;/key&gt;
+    &lt;string&gt;APPL&lt;/string&gt;
+    &lt;key&gt;CFBundleVersion&lt;/key&gt;
+    &lt;string&gt;1&lt;/string&gt;
+    &lt;key&gt;LSUIElement&lt;/key&gt;
+    &lt;true/&gt;
+&lt;/dict&gt;
+&lt;/plist&gt;
+PLIST
+
+    /usr/bin/swiftc -O -swift-version 5 &quot;$bl/main.swift&quot; -o &quot;$bl/CharacterConversion&quot;
+    mv -f &quot;$bl/CharacterConversion&quot; &quot;$bn&quot;
+    /usr/bin/codesign --force --sign - &quot;$ap&quot;
+    printf &#x27;%s&#x27; &quot;$ch&quot; &gt; &quot;$hf&quot;
+fi
+
+&quot;$bn&quot; &quot;$lf&quot; &quot;$mb&quot; &quot;$sp&quot; &quot;$me&quot; &quot;$mf&quot; &quot;$cf&quot; &gt;/dev/null 2&gt;&amp;1 &amp;!
+
+━━━━━━━━━━━━━━━━━━━EOF.1.━━━━━━━━━━━━━━━━━━━
+
+
+# ≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡ +++ TECHNICAL DOC +++ ≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+
+# ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄
+# Macro : ★★★ FULL-KEYBOARD-SWITCH (Floating Mapping Menu + Global Shortcuts) ★★★
+# ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄
+
+# ADDITIONAL INFORMATION:
+## ⸺ MappingSources : 1 per line OR separated by ╏ (E.G. CBoard╏KMv=MyMaps╏/path/file.txt╏/path/folder╏⎣012:::::₀₁₂⎤). Legacy $MapFromClipboard, $KMVAR_Name, $MappingSourcePath=... also supported.
+## ⸺ LinesToMapContain : X = take all. Otherwise 1 per line OR separated by ╏.
+## ⸺ QuitShortcut / ToggleMenuShortcut : X = disabled. Supports Cmd/Opt/Alt/Ctrl/Shift/⌘/⌥/⌃/⇧ + A–Z, 0–9, F1–F20, Space, Esc, Tab, Return, Delete, Arrows, punctuation (E.G. Ctrl+Opt+Cmd+Q).
+## ⸺ RerunCancels : Yes = rerunning stops active instance and exits | No = rerunning restarts with new sources/config.
+## ⸺ AutoEnableOnStart : Yes = enables non-conflicting mappings in source order | No = all mappings start OFF.
+## ⸺ ButtonVerticalPosition : Range 0.00 (TOP) – 1.00 (BOTTOM).
+## ⸺ ButtonOpacity / MenuOpacity : Range 0.00 – 1.00.
+## ⸺ ButtonActiveColor / ButtonIdleColor / ButtonTextColor : 6- or 8-digit hex (E.G. #1A8C73).
+
+# PURPOSE + NON-OBVIOUS APPROACH:
+# Runtime config and resolved mappings are passed to the compiled Swift binary via temp files (unlinked immediately on read), so editing any top var requires zero Swift recompilation.
+# Global shortcuts are intercepted inside CGEventTap by hardware keyCode + modifier mask before the modifier-bypass check, working regardless of active keyboard layout or active character mappings.
+# Conflict engine rebuilds occupiedChars and UTF-16 lookup tables from scratch on every toggle, eliminating stale greyed-out states.
+
+# REQUIRED DEPENDENCIES:
+# macOS (AppKit, ApplicationServices, swiftc, codesign, shasum, pbpaste), macOS Accessibility permission.
+
+# OS:
+# macOS only.
+
+# EXTERNAL DATA TRANSFERS:
+# None. 100% local.
+
+# ERROR HANDLING + RECOVERY:
+# Missing/unreadable files or empty KM vars in multi-source MappingSources are skipped without aborting valid sources. Invalid shortcut specs safely disable that shortcut.
+
+# LIMITATIONS:
+# Requires macOS Accessibility permission for CGEventTap. Untested on live macOS runtime in this Linux sandbox.
+
+# PROBLEMS ENCOUNTERED + SOLUTIONS:
+# Baking UI/shortcut settings into main.swift forced recompilation on every config tweak -&gt; moved all settings into a runtime key=value temp file read at launch.
+# Global shortcuts could be blocked if checked after the modifier-bypass guard -&gt; placed hotkey matching before the modifier-bypass check and consumed matched events by returning nil.
+
+
+# ≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡ +++ VAR CLASSIFICATION SYSTEM +++ ≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+
+# 1 = OBLIGATION-LVL
+# - must = MANDATORY/CONDITIONAL | optional = OPTIONAL
+# 2 = DIRECTION
+# - INPUT = INPUT | OUTPUT = OUTPUT
+# 3 = SOFTWARE-PARENT-ITEM-DESCRIPTOR
+# - APP = APP | URL = URL | File = File | CONTAINER = CONTAINER-ITEM (E.G. FOLDER, .BUNDLE, ZIP, ETC )
+# 4 = SOFTWARE-CHILD-ITEM-DESCRIPTOR
+# - txt = TXT | csv = CSV | zip = ZIP | AnyContainer = ANY CONTAINER ITEM (E.G. FOLDER, .BUNDLE, ZIP, ETC) | AnyTextFile = ANY TEXT File (E.G. TXT, CSV, MD, ETC)
+# 5 = DEFAULT-LOCATION (IF ONE WOULD KEEP THAT VAR/CONTAINER EMPTY, THEN THIS WLD BE THE DEFAULT LOCATION)
+# - homeD = Home-Folder | downloadsD = Downloads-Folder | desktopD = Desktop-Folder
+# 6 = SOURCE-TYPE (SOURCE FOR THIS CONTAINER/VAR, WHAT TYPES ARE BASICALLY ALLOWED (E.G. WHERE DOES IT GET THAT THING IT NEEDS FROM LIKE THE NUMBER OR THE YES/NO)) (USUALLY IF NO REAL REASON AGAINST, EVERY SINGLE ONE OF THOSE HAS TO BE POSSIBLE)
+# hereDirect = CAN ADD THE THING THIS CONTAINER/VAR NEEDS RIGHT HERE | path = FROM PATH | KMv = FROM KM-VAR | CBoard = FROM CLIPBOARD
+# 7 = AMOUNT CAN/MUST BE ADDED TO THIS VAR/CONTAINER
+# - OnlyOne = ONE | MultiOK  = CAN BUT NOT MUST ADD MULTIPLE | onlyMulti = MUST ADD MULTIPLE
+# 8 = FLEXIBILITY
+# - Static = STATIC (E.G. VAR can take only specified Items) | Dynam = DYNAMIC (E.G. VAR can take Any Item that makes Sense, like any Path)
+# 9 = OPTIONS
+# - YesNo = IF CAN ADD OPTIONS &quot;Yes/No&quot; THEN THIS IS PART OF VAR/CONTAINER NAME
+</code></pre>
+<h3>SOURCE FOR SCRIPTS - BSPW KEYBOARD-SWITCHING - TO OTHER CHAR-TYPES - 11_12_26_01_03_86104.txt</h3><pre><code>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Resource : ★★★ SOURCE FOR SCRIPTS ⸺ BSPW KEYBOARD-SWITCHING ⸺ TO OTHER CHAR-TYPES ★★★
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤ ★INFOS★ ⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤
+- SCRIPT-INFOS ⊳ ARE ⊳ IN SCRIPT.
+- THIS HAS MANY PURPOSES, BSPW ⊳ WE CAN C&amp;P FROM HERE or WE CAN SEE HOW THE DIFF CHAR-TYPES LOOK or WE CAN USE IN FUTURE OTR SCRIPTS
+- ฿Everything฿ (This is for PWL → to Take Full Page)
+
+⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤ ★MAPPINGS FOR SCRIPT★ ⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤
+﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣ SMALLCAPS ﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣
+SMALLCAPS-Upper : ⎣ABCDEFGHIJKLMNOPQRSTUVWXYZ:::::ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘꞯʀꜱᴛᴜᴠᴡxʏᴢ⎤
+
+﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣ SUPERSCRIPT ﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣
+SUPERSCRIPT-Upper : ⎣ABCDEFGHIJKLMNOPQRTUVW:::::ᴬᴮꟲᴰᴱꟳᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾꟴᴿᵀᵁⱽᵂ⎤
+SUPERSCRIPT-Upper-ALTS : ⎣SXYZ:::::ᶳˣʸᶻ⎤ ##### &quot;S&quot; was invisible in Our Font &amp; &quot; X, Y, Z &quot; *Dont Exist* in This ISO-Type #####
+SUPERSCRIPT-Lower : ⎣abcdefghijklmnopqrstuvwxyz:::::ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖ𐞥ʳˢᵗᵘᵛʷˣʸᶻ⎤
+SUPERSCRIPT-NR : ⎣0123456789:::::⁰¹²³⁴⁵⁶⁷⁸⁹⎤
+SUPERSCRIPT-Special :  ⎣=)+(-:::::⁼⁾⁺⁽⁻⎤
+SUPERSCRIPT-Special-ALTS : ⎣^:~`:::::ˆ˸˜ˋ⎤ ##### RSN : Replacement for &gt; Chars &gt; This ISO-Type &gt; Doesnt Have #####
+
+
+﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣ SUBSCRIPT ﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣
+SUBSCRIPT-NR : ⎣0123456789:::::₀₁₂₃₄₅₆₇₈₉⎤
+
+﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣ MATHEMATICAL ﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣
+MATHEMATICAL-Upper : ⎣ABCDEFGHIJKLMNOPQRSTUVWXYZ:::::𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙⎤
+MATHEMATICAL-Lower : ⎣abcdefghijklmnopqrstuvwxyz:::::𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳⎤
+MATHEMATICAL-NR : ⎣0123456789:::::𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗⎤
+
+﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣ MATHEMATICAL-ITALIC ﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣
+MATHEMATICAL-ITALIC-Upper : ⎣ABCDEFGHIJKLMNOPQRSTUVWXYZ:::::𝐴𝐵𝐶𝐷𝐸𝐹𝐺𝐻𝐼𝐽𝐾𝐿𝑀𝑁𝑂𝑃𝑄𝑅𝑆𝑇𝑈𝑉𝑊𝑋𝑌𝑍⎤
+MATHEMATICAL-ITALIC-Lower : ⎣abcdefghijklmnopqrstuvwxyz:::::𝑎𝑏𝑐𝑑𝑒𝑓𝑔ℎ𝑖𝑗𝑘𝑙𝑚𝑛𝑜𝑝𝑞𝑟𝑠𝑡𝑢𝑣𝑤𝑥𝑦𝑧⎤
+
+﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣ MATHEMATICAL-BOLD-ITALIC ﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣
+MATHEMATICAL-BOLD-ITALIC-Upper : ⎣ABCDEFGHIJKLMNOPQRSTUVWXYZ:::::𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁⎤
+MATHEMATICAL-BOLD-ITALIC-Lower : ⎣abcdefghijklmnopqrstuvwxyz:::::𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝒊𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝒖𝒗𝒘𝒙𝒚𝒛⎤
+
+﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣ SCRIPT-REGULAR ﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣
+SCRIPT-REGULAR-Upper : ⎣ABCDEFGHIJKLMNOPQRSTUVWXYZ:::::𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵⎤
+SCRIPT-REGULAR-Lower : ⎣abcdefghijklmnopqrstuvwxyz:::::𝒶𝒷𝒸𝒹ℯ𝒻ℊ𝒽𝒾𝒿𝓀𝓁𝓂𝓃ℴ𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏⎤
+
+﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣ SCRIPT-BOLD ﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣
+SCRIPT-BOLD-Upper : ⎣ABCDEFGHIJKLMNOPQRSTUVWXYZ:::::𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩⎤
+SCRIPT-BOLD-Lower : ⎣abcdefghijklmnopqrstuvwxyz:::::𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃⎤
+
+﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣ FRAKTUR ﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣
+FRAKTUR-Upper : ⎣ABCDEFGHIJKLMNOPQRSTUVWXYZ:::::𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ⎤
+FRAKTUR-Lower : ⎣abcdefghijklmnopqrstuvwxyz:::::𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷⎤
+
+﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣ FRAKTUR-BOLD ﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣
+FRAKTUR-BOLD-Upper : ⎣ABCDEFGHIJKLMNOPQRSTUVWXYZ:::::𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅⎤
+FRAKTUR-BOLD-Lower : ⎣abcdefghijklmnopqrstuvwxyz:::::𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟⎤
+
+﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣ DOUBLESTRUCK ﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣
+DOUBLESTRUCK-Upper : ⎣ABCDEFGHIJKLMNOPQRSTUVWXYZ:::::𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ⎤
+DOUBLESTRUCK-Lower : ⎣abcdefghijklmnopqrstuvwxyz:::::𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫⎤
+DOUBLESTRUCK-NR : ⎣0123456789:::::𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡⎤
+
+﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣Sans-serif ﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣
+Sans-serif-Upper : ⎣ABCDEFGHIJKLMNOPQRSTUVWXYZ:::::𝖠𝖡𝖢𝖣𝖤𝖥𝖦𝖧𝖨𝖩𝖪𝖫𝖬𝖭𝖮𝖯𝖰𝖱𝖲𝖳𝖴𝖵𝖶𝖷𝖸𝖹⎤
+Sans-serif-Lower : ⎣abcdefghijklmnopqrstuvwxyz:::::𝖺𝖻𝖼𝖽𝖾𝖿𝗀𝗁𝗂𝗃𝗄𝗅𝗆𝗇𝗈𝗉𝗊𝗋𝗌𝗍𝗎𝗏𝗐𝗑𝗒𝗓⎤
+Sans-serif-NR : ⎣0123456789:::::𝟢𝟣𝟤𝟥𝟦𝟧𝟨𝟩𝟪𝟫⎤
+
+﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣Sans-serif-bold ﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣
+Sans-serif-bold-Upper : ⎣ABCDEFGHIJKLMNOPQRSTUVWXYZ:::::𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭⎤
+Sans-serif-bold-Lower : ⎣abcdefghijklmnopqrstuvwxyz:::::𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇⎤
+Sans-serif-bold-NR : ⎣0123456789:::::𝟬𝟭𝟮𝟯𝟰𝟱𝟲𝟳𝟴𝟵⎤
+
+﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣Sans-serif-italic ﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣
+Sans-serif-italic-Upper : ⎣ABCDEFGHIJKLMNOPQRSTUVWXYZ:::::𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡⎤
+Sans-serif-italic-Lower : ⎣abcdefghijklmnopqrstuvwxyz:::::𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻⎤
+
+﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣Sans-serif-bold-italic ﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣
+Sans-serif-bold-italic-Upper : ⎣ABCDEFGHIJKLMNOPQRSTUVWXYZ:::::𝘼𝘽𝘾𝘿𝙀𝙁𝙂𝙃𝙄𝙅𝙆𝙇𝙈𝙉𝙊𝙋𝙌𝙍𝙎𝙏𝙐𝙑𝙒𝙓𝙔𝙕⎤
+Sans-serif-bold-italic-Lower : ⎣abcdefghijklmnopqrstuvwxyz:::::𝙖𝙗𝙘𝙙𝙚𝙛𝙜𝙝𝙞𝙟𝙠𝙡𝙢𝙣𝙤𝙥𝙦𝙧𝙨𝙩𝙪𝙫𝙬𝙭𝙮𝙯⎤
+
+﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣Monospace ﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣
+Monospace-Upper : ⎣ABCDEFGHIJKLMNOPQRSTUVWXYZ:::::𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉⎤
+Monospace-Lower : ⎣abcdefghijklmnopqrstuvwxyz:::::𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣⎤
+Monospace-NR : ⎣0123456789:::::𝟶𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿⎤
+
+﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣Fullwidth ﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣﹣
+Fullwidth-Upper : ⎣ABCDEFGHIJKLMNOPQRSTUVWXYZ:::::ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ⎤
+Fullwidth-Lower : ⎣abcdefghijklmnopqrstuvwxyz:::::ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ⎤
+Fullwidth-NR : ⎣0123456789:::::０１２３４５６７８９⎤
+Fullwidth-Special : ⎣!&quot;#$%&amp;&#x27;()*+,-./:;&lt;=&gt;?@[\]^_`{|}~::::: ！＂＃＄％＆＇（）＊＋，－．／：；＜＝＞？＠［＼］＾＿｀｛｜｝～⎤</code></pre>
+<h3>(Optional) KBOARD-SWITCH.kmmacros.txt</h3><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!DOCTYPE plist PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot; &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;&gt;
+&lt;plist version=&quot;1.0&quot;&gt;
+&lt;array&gt;
+	&lt;dict&gt;
+		&lt;key&gt;Activate&lt;/key&gt;
+		&lt;string&gt;ActiveAndOnceWithPalette&lt;/string&gt;
+		&lt;key&gt;AddToMacroPalette&lt;/key&gt;
+		&lt;false/&gt;
+		&lt;key&gt;AddToStatusMenu&lt;/key&gt;
+		&lt;false/&gt;
+		&lt;key&gt;CreationDate&lt;/key&gt;
+		&lt;real&gt;817392419.05289495&lt;/real&gt;
+		&lt;key&gt;KeyCode&lt;/key&gt;
+		&lt;integer&gt;120&lt;/integer&gt;
+		&lt;key&gt;Macros&lt;/key&gt;
+		&lt;array&gt;
+			&lt;dict&gt;
+				&lt;key&gt;Actions&lt;/key&gt;
+				&lt;array&gt;
+					&lt;dict&gt;
+						&lt;key&gt;ActionColor&lt;/key&gt;
+						&lt;string&gt;Teal&lt;/string&gt;
+						&lt;key&gt;ActionName&lt;/key&gt;
+						&lt;string&gt;!!!! CONVERSION SCRIPT &amp;gt; MUST CREATED &amp;gt; IN TEXT-SELECTION PWL !!!!&lt;/string&gt;
+						&lt;key&gt;ActionUID&lt;/key&gt;
+						&lt;integer&gt;1871833513&lt;/integer&gt;
+						&lt;key&gt;IsDisclosed&lt;/key&gt;
+						&lt;false/&gt;
+						&lt;key&gt;MacroActionType&lt;/key&gt;
+						&lt;string&gt;Comment&lt;/string&gt;
+						&lt;key&gt;StyledText&lt;/key&gt;
+						&lt;data&gt;
+						cnRmZAAAAAADAAAAAgAAAAcAAABU
+						WFQucnRmAQAAAC6YAAAAKwAAAAEA
+						AACQAAAAe1xydGYxXGFuc2lcYW5z
+						aWNwZzEyNTJcY29jb2FydGYyODIy
+						Clxjb2NvYXRleHRzY2FsaW5nMFxj
+						b2NvYXBsYXRmb3JtMHtcZm9udHRi
+						bH0Ke1xjb2xvcnRibDtccmVkMjU1
+						XGdyZWVuMjU1XGJsdWUyNTU7fQp7
+						XCpcZXhwYW5kZWRjb2xvcnRibDs7
+						fQp9AQAAACMAAAABAAAABwAAAFRY
+						VC5ydGYQAAAA/IcYa7YBAAAAAAAA
+						AAAAAA==
+						&lt;/data&gt;
+						&lt;key&gt;Title&lt;/key&gt;
+						&lt;string&gt;&lt;/string&gt;
+					&lt;/dict&gt;
+					&lt;dict&gt;
+						&lt;key&gt;ActionUID&lt;/key&gt;
+						&lt;integer&gt;1871848615&lt;/integer&gt;
+						&lt;key&gt;MacroActionType&lt;/key&gt;
+						&lt;string&gt;SetVariableToText&lt;/string&gt;
+						&lt;key&gt;Text&lt;/key&gt;
+						&lt;string&gt;/Users/noxus/Library/PATHS FOR MACROS ETC -- DONT CHANGE NAME OR ANYTH INSIDE UNL ITS NUTD/FULL-KEYBOARD-SWITCH - SCRIPT + RESOURCES - 11_12_26_02_24_47414/SOURCE FOR SCRIPTS - BSPW KEYBOARD-SWITCHING - TO OTHER CHAR-TYPES - 11_12_26_01_03_86104.txt&lt;/string&gt;
+						&lt;key&gt;Variable&lt;/key&gt;
+						&lt;string&gt;tmp_SOURCE_For_PWL_Where_We_Select_The_Chartypes&lt;/string&gt;
+					&lt;/dict&gt;
+					&lt;dict&gt;
+						&lt;key&gt;ActionName&lt;/key&gt;
+						&lt;string&gt;TO=99H — Prompt With List from File “/Users/noxus/Library/PATHS FOR MACROS ETC -- DONT …”&lt;/string&gt;
+						&lt;key&gt;ActionUID&lt;/key&gt;
+						&lt;integer&gt;1871833488&lt;/integer&gt;
+						&lt;key&gt;AllowMultiple&lt;/key&gt;
+						&lt;true/&gt;
+						&lt;key&gt;AlwaysShowAllEntries&lt;/key&gt;
+						&lt;true/&gt;
+						&lt;key&gt;Destination&lt;/key&gt;
+						&lt;string&gt;Clipboard&lt;/string&gt;
+						&lt;key&gt;InitialSearch&lt;/key&gt;
+						&lt;string&gt;Everything&lt;/string&gt;
+						&lt;key&gt;MacroActionType&lt;/key&gt;
+						&lt;string&gt;PromptWithList&lt;/string&gt;
+						&lt;key&gt;NotifyOnFailure&lt;/key&gt;
+						&lt;false/&gt;
+						&lt;key&gt;Path&lt;/key&gt;
+						&lt;string&gt;%tmp_SOURCE_For_PWL_Where_We_Select_The_Chartypes%&lt;/string&gt;
+						&lt;key&gt;PromptUID&lt;/key&gt;
+						&lt;string&gt;7ACEB483-245C-4BEC-AB20-7F001F225922&lt;/string&gt;
+						&lt;key&gt;Sort&lt;/key&gt;
+						&lt;false/&gt;
+						&lt;key&gt;Source&lt;/key&gt;
+						&lt;string&gt;File&lt;/string&gt;
+						&lt;key&gt;TimeOutAbortsMacro&lt;/key&gt;
+						&lt;false/&gt;
+						&lt;key&gt;TrimLines&lt;/key&gt;
+						&lt;false/&gt;
+						&lt;key&gt;WindowWidth&lt;/key&gt;
+						&lt;string&gt;Wide&lt;/string&gt;
+					&lt;/dict&gt;
+					&lt;dict&gt;
+						&lt;key&gt;ActionUID&lt;/key&gt;
+						&lt;integer&gt;1871848545&lt;/integer&gt;
+						&lt;key&gt;Conditions&lt;/key&gt;
+						&lt;dict&gt;
+							&lt;key&gt;ConditionList&lt;/key&gt;
+							&lt;array&gt;
+								&lt;dict&gt;
+									&lt;key&gt;ClipboardConditionType&lt;/key&gt;
+									&lt;string&gt;Contains&lt;/string&gt;
+									&lt;key&gt;ClipboardText&lt;/key&gt;
+									&lt;string&gt;฿Everything฿&lt;/string&gt;
+									&lt;key&gt;ConditionType&lt;/key&gt;
+									&lt;string&gt;Clipboard&lt;/string&gt;
+								&lt;/dict&gt;
+							&lt;/array&gt;
+							&lt;key&gt;ConditionListMatch&lt;/key&gt;
+							&lt;string&gt;All&lt;/string&gt;
+						&lt;/dict&gt;
+						&lt;key&gt;ElseActions&lt;/key&gt;
+						&lt;array&gt;
+							&lt;dict&gt;
+								&lt;key&gt;ActionUID&lt;/key&gt;
+								&lt;integer&gt;1871848702&lt;/integer&gt;
+								&lt;key&gt;MacroActionType&lt;/key&gt;
+								&lt;string&gt;Pause&lt;/string&gt;
+								&lt;key&gt;Time&lt;/key&gt;
+								&lt;string&gt;1&lt;/string&gt;
+								&lt;key&gt;TimeOutAbortsMacro&lt;/key&gt;
+								&lt;true/&gt;
+								&lt;key&gt;Unit&lt;/key&gt;
+								&lt;string&gt;Hundredths&lt;/string&gt;
+							&lt;/dict&gt;
+						&lt;/array&gt;
+						&lt;key&gt;MacroActionType&lt;/key&gt;
+						&lt;string&gt;IfThenElse&lt;/string&gt;
+						&lt;key&gt;ThenActions&lt;/key&gt;
+						&lt;array&gt;
+							&lt;dict&gt;
+								&lt;key&gt;ActionUID&lt;/key&gt;
+								&lt;integer&gt;1871848681&lt;/integer&gt;
+								&lt;key&gt;Destination&lt;/key&gt;
+								&lt;string&gt;Clipboard&lt;/string&gt;
+								&lt;key&gt;MacroActionType&lt;/key&gt;
+								&lt;string&gt;ReadFile&lt;/string&gt;
+								&lt;key&gt;Source&lt;/key&gt;
+								&lt;string&gt;%tmp_SOURCE_For_PWL_Where_We_Select_The_Chartypes%&lt;/string&gt;
+							&lt;/dict&gt;
+						&lt;/array&gt;
+						&lt;key&gt;TimeOutAbortsMacro&lt;/key&gt;
+						&lt;true/&gt;
+					&lt;/dict&gt;
+					&lt;dict&gt;
+						&lt;key&gt;ActionUID&lt;/key&gt;
+						&lt;integer&gt;1871848546&lt;/integer&gt;
+						&lt;key&gt;DisplayKind&lt;/key&gt;
+						&lt;string&gt;None&lt;/string&gt;
+						&lt;key&gt;HonourFailureSettings&lt;/key&gt;
+						&lt;true/&gt;
+						&lt;key&gt;IncludeStdErr&lt;/key&gt;
+						&lt;false/&gt;
+						&lt;key&gt;IncludedVariables&lt;/key&gt;
+						&lt;array&gt;
+							&lt;string&gt;9999&lt;/string&gt;
+						&lt;/array&gt;
+						&lt;key&gt;MacroActionType&lt;/key&gt;
+						&lt;string&gt;ExecuteShellScript&lt;/string&gt;
+						&lt;key&gt;Path&lt;/key&gt;
+						&lt;string&gt;&lt;/string&gt;
+						&lt;key&gt;Source&lt;/key&gt;
+						&lt;string&gt;Nothing&lt;/string&gt;
+						&lt;key&gt;Text&lt;/key&gt;
+						&lt;string&gt;zsh &quot;/Users/noxus/Library/PATHS FOR MACROS ETC -- DONT CHANGE NAME OR ANYTH INSIDE UNL ITS NUTD/FULL-KEYBOARD-SWITCH - SCRIPT + RESOURCES - 11_12_26_02_24_47414/&quot;*11_12_26_01_03_86105*&lt;/string&gt;
+						&lt;key&gt;TimeOutAbortsMacro&lt;/key&gt;
+						&lt;true/&gt;
+						&lt;key&gt;TimeOutPeriod&lt;/key&gt;
+						&lt;real&gt;300&lt;/real&gt;
+						&lt;key&gt;TrimResults&lt;/key&gt;
+						&lt;true/&gt;
+						&lt;key&gt;TrimResultsNew&lt;/key&gt;
+						&lt;true/&gt;
+						&lt;key&gt;UseText&lt;/key&gt;
+						&lt;true/&gt;
+					&lt;/dict&gt;
+					&lt;dict&gt;
+						&lt;key&gt;ActionName&lt;/key&gt;
+						&lt;string&gt;*GRP* — TO=99H — ‼ T-AB ‼ — NUTD-GRP&lt;/string&gt;
+						&lt;key&gt;ActionUID&lt;/key&gt;
+						&lt;integer&gt;1871822256&lt;/integer&gt;
+						&lt;key&gt;Actions&lt;/key&gt;
+						&lt;array/&gt;
+						&lt;key&gt;IsActive&lt;/key&gt;
+						&lt;false/&gt;
+						&lt;key&gt;IsDisclosed&lt;/key&gt;
+						&lt;false/&gt;
+						&lt;key&gt;MacroActionType&lt;/key&gt;
+						&lt;string&gt;Group&lt;/string&gt;
+						&lt;key&gt;TimeOutAbortsMacro&lt;/key&gt;
+						&lt;true/&gt;
+					&lt;/dict&gt;
+				&lt;/array&gt;
+				&lt;key&gt;CreationDate&lt;/key&gt;
+				&lt;real&gt;817966874.55886602&lt;/real&gt;
+				&lt;key&gt;CustomIconData&lt;/key&gt;
+				&lt;string&gt;KMEC=Square=KMCOLOR:25,25,25,0=Ⓢ=90=0=0=0=KMCOLOR:255,255,10,255&lt;/string&gt;
+				&lt;key&gt;ModificationDate&lt;/key&gt;
+				&lt;real&gt;819444525.00237894&lt;/real&gt;
+				&lt;key&gt;Name&lt;/key&gt;
+				&lt;string&gt;A1) KBOARD-SWITCH &amp;amp; CONVERSION&lt;/string&gt;
+				&lt;key&gt;Triggers&lt;/key&gt;
+				&lt;array&gt;
+					&lt;dict&gt;
+						&lt;key&gt;FireType&lt;/key&gt;
+						&lt;string&gt;Pressed&lt;/string&gt;
+						&lt;key&gt;KeyCode&lt;/key&gt;
+						&lt;integer&gt;40&lt;/integer&gt;
+						&lt;key&gt;MacroTriggerType&lt;/key&gt;
+						&lt;string&gt;HotKey&lt;/string&gt;
+						&lt;key&gt;Modifiers&lt;/key&gt;
+						&lt;integer&gt;4096&lt;/integer&gt;
+					&lt;/dict&gt;
+				&lt;/array&gt;
+				&lt;key&gt;UID&lt;/key&gt;
+				&lt;string&gt;496F7266-DAAE-46E6-8FA2-57B8488C9512&lt;/string&gt;
+			&lt;/dict&gt;
+		&lt;/array&gt;
+		&lt;key&gt;Modifiers&lt;/key&gt;
+		&lt;integer&gt;0&lt;/integer&gt;
+		&lt;key&gt;Name&lt;/key&gt;
+		&lt;string&gt;&#x27;F2 - PWL [AA]&lt;/string&gt;
+		&lt;key&gt;PaletteUnderMouse&lt;/key&gt;
+		&lt;false/&gt;
+		&lt;key&gt;Theme&lt;/key&gt;
+		&lt;dict&gt;
+			&lt;key&gt;Opacity&lt;/key&gt;
+			&lt;integer&gt;100&lt;/integer&gt;
+			&lt;key&gt;Size&lt;/key&gt;
+			&lt;integer&gt;20&lt;/integer&gt;
+			&lt;key&gt;UseDefaultInstead&lt;/key&gt;
+			&lt;false/&gt;
+			&lt;key&gt;UseTitle&lt;/key&gt;
+			&lt;false/&gt;
+			&lt;key&gt;UseTrigger&lt;/key&gt;
+			&lt;true/&gt;
+		&lt;/dict&gt;
+		&lt;key&gt;ToggleMacroUID&lt;/key&gt;
+		&lt;string&gt;F02BB759-42A5-40F7-A3C0-C9EBE4A64524&lt;/string&gt;
+		&lt;key&gt;UID&lt;/key&gt;
+		&lt;string&gt;CBE20159-B35C-4D40-A0B5-2390590F9BB2&lt;/string&gt;
+	&lt;/dict&gt;
+&lt;/array&gt;
+&lt;/plist&gt;
+</code></pre>
+</div></details>
+<div class="cta"><h2>Included product files</h2><p>A complete macOS character-conversion toolkit that transforms typed text into small caps, superscript, subscript, mathematical alphabets, Script, Fraktur, doublestruck, sans-serif, monospace and fullwidth characters.</p></div>
+<p class="footer">GNU General Public License v3.0 · macOS · Local operation · No external dependencies</p>
+</main></body></html>

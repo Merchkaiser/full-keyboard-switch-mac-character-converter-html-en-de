@@ -1,1 +1,1 @@
-Convert Mac text into small caps, superscript, subscript, mathematical, script, Fraktur, doublestruck, sans-serif, monospace and fullwidth Unicode characters through a floating macOS menu.
+Mac character conversion toolkit for Unicode small caps, superscript, subscript, mathematical, script, Fraktur, doublestruck, sans-serif, monospace and fullwidth text.

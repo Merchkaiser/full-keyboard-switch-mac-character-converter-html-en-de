@@ -1,0 +1,8 @@
+visibility: public
+default_branch: main
+has_issues: true
+has_projects: false
+has_wiki: false
+license: GNU General Public License v3.0
+description: Mac character conversion toolkit for Unicode small caps, superscript, subscript, mathematical, script, Fraktur, doublestruck, sans-serif, monospace and fullwidth text.
+topics: macos unicode character-conversion keyboard-maestro swift appkit text-utilities

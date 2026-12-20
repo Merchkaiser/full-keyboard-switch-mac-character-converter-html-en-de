@@ -1,1 +1,1 @@
-Mac Character Conversion Unicode Toolkit for macOS
+Mac Character Conversion Unicode Text Style Toolkit for macOS

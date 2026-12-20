@@ -1,0 +1,1339 @@
+# ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄
+# Macro : ★★★ **FULL-KEYBOARD-SWITCH** ⸺ TIL CANCELLED or TIMED-OUT or MAC-OFF ★★★
+# ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄
+
+# ⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤ ★INFOS★ ⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤
+
+##### ꜱᴄʀɪᴘᴛ ɪɢɴᴏʀᴇꜱ ᴇᴠᴇʀʏᴛʜ > ᴛʜᴀᴛ ᴅᴏᴇꜱɴᴛ ʜᴀᴠᴇ > ᴄᴏʀʀᴇᴄᴛ ᴍᴀᴘᴘɪɴɢ ##### 
+##### ᴄᴏʀʀᴇᴄᴛ ᴍᴀᴘᴘɪɴɢ ᴇxᴀᴍᴘʟᴇ : " ⎣012:::::₀₁₂⎤ " ##### 
+
+# ⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤ ★SCRIPT★ ⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤
+
+/bin/zsh <<'━━━━━━━━━━━━━━━━━━━EOF.1.━━━━━━━━━━━━━━━━━━━'
+set -e
+setopt EXTENDED_GLOB
+
+MappingSources____must__INPUT__CONTAINER_File__AnyContainer_AnyTextFile__CBoard_hereDirect_KMv_path__MultiOK__Dynam=$(/bin/cat <<'""""""""'
+
+CBoard
+
+""""""""
+)
+LinesToMapContain____optional__INPUT__CBoard_hereDirect_KMv_path__MultiOK__Dynam=$(/bin/cat <<'""""""""'
+
+X
+
+""""""""
+)
+MapLineStart____must__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="⎣"
+MapLineSeparator____must__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=":::::"
+MapLineEnd____must__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="⎤"
+
+TimeoutSeconds____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=3600
+ToggleMenuShortcut____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="Shift+Ctrl+Opt+Cmd+1"
+QuitShortcut____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="Shift+Ctrl+Opt+Cmd+2"
+RerunCancels____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo="Yes"
+OpenMenuOnStart____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo="Yes"
+AutoEnableOnStart____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo="No"
+
+ButtonText____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="Ⓚ"
+ButtonWidth____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=48
+ButtonHeight____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=28
+ButtonFontSize____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=13
+ButtonCornerRadius____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=6
+ButtonOpacity____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=0.90
+ButtonEdgeOffset____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=0
+ButtonVerticalPosition____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=0.50
+ButtonActiveColor____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="#1A8C73"
+ButtonIdleColor____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="#596166"
+ButtonTextColor____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="#FFFFFF"
+
+MenuWidth____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=420
+MenuMaxHeightRatio____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=0.68
+MenuCornerRadius____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=12
+MenuOpacity____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=0.96
+MenuRowHeight____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=38
+
+
+# ≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏ +++ EXECUTION +++ ≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏
+
+ms="$MappingSources____must__INPUT__CONTAINER_File__AnyContainer_AnyTextFile__CBoard_hereDirect_KMv_path__MultiOK__Dynam"
+fl="$LinesToMapContain____optional__INPUT__CBoard_hereDirect_KMv_path__MultiOK__Dynam"
+mb="$MapLineStart____must__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam"
+sp="$MapLineSeparator____must__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam"
+me="$MapLineEnd____must__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam"
+to="$TimeoutSeconds____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam"
+qs="$QuitShortcut____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam"
+ts="$ToggleMenuShortcut____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam"
+rc="$RerunCancels____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo"
+om="$OpenMenuOnStart____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo"
+ae="$AutoEnableOnStart____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo"
+bt="$ButtonText____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam"
+bw="$ButtonWidth____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam"
+bh="$ButtonHeight____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam"
+bf="$ButtonFontSize____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam"
+br="$ButtonCornerRadius____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam"
+bo="$ButtonOpacity____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam"
+be="$ButtonEdgeOffset____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam"
+bv="$ButtonVerticalPosition____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam"
+ba="$ButtonActiveColor____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam"
+bi="$ButtonIdleColor____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam"
+bc="$ButtonTextColor____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam"
+mw="$MenuWidth____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam"
+mh="$MenuMaxHeightRatio____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam"
+mr="$MenuCornerRadius____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam"
+mo="$MenuOpacity____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam"
+my="$MenuRowHeight____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam"
+
+trm() {
+    local v="$1"
+    v="${v##[[:space:]]#}"
+    v="${v%%[[:space:]]#}"
+    printf '%s' "$v"
+}
+
+ep() {
+    local p="$1"
+    p="${p/#\~/$HOME}"
+    printf '%s' "$p"
+}
+
+rkm() {
+    local k="$1"
+    local val=""
+    if val=$(/usr/bin/printenv "KMVAR_${k}" 2>/dev/null); then
+        printf '%s' "$val"
+    elif val=$(/usr/bin/printenv "$k" 2>/dev/null); then
+        printf '%s' "$val"
+    fi
+}
+
+rv() {
+    local raw="$1"
+    local t
+    t=$(trm "$raw")
+    case "$t" in
+        hereDirect=*)
+            printf '%s' "${t#hereDirect=}"
+            ;;
+        CBoard|\$MapFromClipboard)
+            /usr/bin/pbpaste 2>/dev/null || true
+            ;;
+        KMv=*)
+            rkm "${t#KMv=}"
+            ;;
+        \$KMVAR_*)
+            rkm "${t#\$}"
+            ;;
+        path=*|\$MappingSourcePath=*)
+            local fp
+            fp=$(ep "${t#*=}")
+            [[ -f "$fp" ]] && /bin/cat "$fp" 2>/dev/null || true
+            ;;
+        /*|~/*|./*|../*)
+            local fp
+            fp=$(ep "$t")
+            if [[ -f "$fp" ]]; then
+                /bin/cat "$fp" 2>/dev/null || true
+            else
+                printf '%s' "$t"
+            fi
+            ;;
+        *)
+            printf '%s' "$t"
+            ;;
+    esac
+}
+
+rb() {
+    local v
+    v=$(trm "$(rv "$1")")
+    [[ "$v" == "Yes" ]] && printf '1' || printf '0'
+}
+
+mb=$(rv "$mb")
+sp=$(rv "$sp")
+me=$(rv "$me")
+to=$(trm "$(rv "$to")")
+qs=$(trm "$(rv "$qs")")
+ts=$(trm "$(rv "$ts")")
+rc=$(rb "$rc")
+om=$(rb "$om")
+ae=$(rb "$ae")
+bt=$(rv "$bt")
+bw=$(trm "$(rv "$bw")")
+bh=$(trm "$(rv "$bh")")
+bf=$(trm "$(rv "$bf")")
+br=$(trm "$(rv "$br")")
+bo=$(trm "$(rv "$bo")")
+be=$(trm "$(rv "$be")")
+bv=$(trm "$(rv "$bv")")
+ba=$(trm "$(rv "$ba")")
+bi=$(trm "$(rv "$bi")")
+bc=$(trm "$(rv "$bc")")
+mw=$(trm "$(rv "$mw")")
+mh=$(trm "$(rv "$mh")")
+mr=$(trm "$(rv "$mr")")
+mo=$(trm "$(rv "$mo")")
+my=$(trm "$(rv "$my")")
+
+[[ "$qs" == "X" ]] && qs=""
+[[ "$ts" == "X" ]] && ts=""
+
+rf() {
+    local raw="$1"
+    local line t tk res
+    local -a tks out
+    out=()
+    while IFS= read -r line || [[ -n "$line" ]]; do
+        t=$(trm "$line")
+        [[ -z "$t" || "$t" == "X" ]] && continue
+        t="${t//‖/╏}"
+        tks=("${(@s:╏:)t}")
+        for tk in "${tks[@]}"; do
+            tk=$(trm "$tk")
+            [[ -z "$tk" || "$tk" == "X" ]] && continue
+            res=$(rv "$tk")
+            while IFS= read -r rline || [[ -n "$rline" ]]; do
+                rline=$(trm "$rline")
+                [[ -n "$rline" && "$rline" != "X" ]] && out+=("$rline")
+            done <<< "$res"
+        done
+    done <<< "$raw"
+    printf '%s' "${(j:,:)out}"
+}
+
+rm_src() {
+    local raw="$1"
+    local line t tk fp f
+    local -a tks
+    while IFS= read -r line || [[ -n "$line" ]]; do
+        t=$(trm "$line")
+        [[ -z "$t" ]] && continue
+
+        if [[ -n "$mb" && -n "$sp" && -n "$me" && "$t" == *"$mb"* && "$t" == *"$sp"* && "$t" == *"$me"* ]]; then
+            printf '%s\n' "$line"
+            continue
+        fi
+
+        t="${t//‖/╏}"
+        tks=("${(@s:╏:)t}")
+        for tk in "${tks[@]}"; do
+            tk=$(trm "$tk")
+            [[ -z "$tk" ]] && continue
+            case "$tk" in
+                hereDirect=*)
+                    printf '%s\n' "${tk#hereDirect=}"
+                    ;;
+                CBoard|\$MapFromClipboard)
+                    /usr/bin/pbpaste 2>/dev/null || true
+                    printf '\n'
+                    ;;
+                KMv=*)
+                    rkm "${tk#KMv=}"
+                    printf '\n'
+                    ;;
+                \$KMVAR_*)
+                    rkm "${tk#\$}"
+                    printf '\n'
+                    ;;
+                path=*|\$MappingSourcePath=*)
+                    fp=$(ep "${tk#*=}")
+                    if [[ -f "$fp" ]]; then
+                        /bin/cat "$fp" 2>/dev/null || true
+                        printf '\n'
+                    elif [[ -d "$fp" ]]; then
+                        for f in "$fp"/*(N.); do
+                            /bin/cat "$f" 2>/dev/null || true
+                            printf '\n'
+                        done
+                    fi
+                    ;;
+                /*|~/*|./*|../*)
+                    fp=$(ep "$tk")
+                    if [[ -f "$fp" ]]; then
+                        /bin/cat "$fp" 2>/dev/null || true
+                        printf '\n'
+                    elif [[ -d "$fp" ]]; then
+                        for f in "$fp"/*(N.); do
+                            /bin/cat "$f" 2>/dev/null || true
+                            printf '\n'
+                        done
+                    else
+                        printf '%s\n' "$tk"
+                    fi
+                    ;;
+                *)
+                    printf '%s\n' "$tk"
+                    ;;
+            esac
+        done
+    done <<< "$raw"
+}
+
+mf=$(mktemp "${TMPDIR:-/tmp}/kb-switch-map.XXXXXX")
+cf=$(mktemp "${TMPDIR:-/tmp}/kb-switch-cfg.XXXXXX")
+
+rm_src "$ms" > "$mf"
+lf=$(rf "$fl")
+
+{
+    printf 'timeout=%s\n' "${to:-3600}"
+    printf 'quitShortcut=%s\n' "$qs"
+    printf 'toggleMenuShortcut=%s\n' "$ts"
+    printf 'rerunCancels=%s\n' "$rc"
+    printf 'openMenuOnStart=%s\n' "$om"
+    printf 'autoEnableOnStart=%s\n' "$ae"
+    printf 'buttonText=%s\n' "${bt:-ᴀʙᴄ}"
+    printf 'buttonWidth=%s\n' "${bw:-48}"
+    printf 'buttonHeight=%s\n' "${bh:-28}"
+    printf 'buttonFontSize=%s\n' "${bf:-13}"
+    printf 'buttonCornerRadius=%s\n' "${br:-6}"
+    printf 'buttonOpacity=%s\n' "${bo:-0.90}"
+    printf 'buttonEdgeOffset=%s\n' "${be:-0}"
+    printf 'buttonVerticalPosition=%s\n' "${bv:-0.50}"
+    printf 'buttonActiveColor=%s\n' "${ba:-#1A8C73}"
+    printf 'buttonIdleColor=%s\n' "${bi:-#596166}"
+    printf 'buttonTextColor=%s\n' "${bc:-#FFFFFF}"
+    printf 'menuWidth=%s\n' "${mw:-420}"
+    printf 'menuMaxHeightRatio=%s\n' "${mh:-0.68}"
+    printf 'menuCornerRadius=%s\n' "${mr:-12}"
+    printf 'menuOpacity=%s\n' "${mo:-0.96}"
+    printf 'menuRowHeight=%s\n' "${my:-38}"
+} > "$cf"
+
+bd="$HOME/Library/Application Support/Character Conversion"
+ap="$bd/Character Conversion.app"
+bn="$ap/Contents/MacOS/CharacterConversion"
+hf="$bd/build.sha256"
+
+sc=$(/bin/cat <<'SWIFT'
+import AppKit
+import ApplicationServices
+import Darwin
+
+// ━━━━━━━━━━━━━━━━━━━ ARGUMENTS & CONFIG ━━━━━━━━━━━━━━━━━━━
+
+let args = CommandLine.arguments
+guard args.count == 7 else { exit(1) }
+
+let lineFilters = args[1].replacingOccurrences(of: "&&&", with: ",")
+    .components(separatedBy: ",")
+    .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+    .filter { !$0.isEmpty }
+let mappingStart = args[2]
+let mappingSeparator = args[3]
+let mappingEnd = args[4]
+let mappingSourceArg = args[5]
+let configFileArg = args[6]
+
+guard !mappingStart.isEmpty, !mappingSeparator.isEmpty, !mappingEnd.isEmpty else { exit(1) }
+
+var cfg = [String: String]()
+if FileManager.default.fileExists(atPath: configFileArg),
+   let cfgText = try? String(contentsOfFile: configFileArg, encoding: .utf8) {
+    try? FileManager.default.removeItem(atPath: configFileArg)
+    for line in cfgText.components(separatedBy: .newlines) {
+        guard let eq = line.firstIndex(of: "=") else { continue }
+        let k = String(line[..<eq])
+        let v = String(line[line.index(after: eq)...])
+        cfg[k] = v
+    }
+}
+
+func cfgDouble(_ k: String, _ d: Double) -> Double {
+    guard let s = cfg[k], let v = Double(s), v.isFinite else { return d }
+    return v
+}
+
+func cfgCGFloat(_ k: String, _ d: CGFloat) -> CGFloat {
+    CGFloat(cfgDouble(k, Double(d)))
+}
+
+func cfgBool(_ k: String, _ d: Bool) -> Bool {
+    guard let s = cfg[k] else { return d }
+    return s == "1" || s.lowercased() == "yes" || s.lowercased() == "true"
+}
+
+func parseColor(_ hex: String?, fallback: NSColor) -> NSColor {
+    guard var s = hex?.trimmingCharacters(in: .whitespacesAndNewlines), !s.isEmpty else { return fallback }
+    if s.hasPrefix("#") { s.removeFirst() }
+    guard s.count == 6 || s.count == 8, let val = UInt64(s, radix: 16) else { return fallback }
+    if s.count == 6 {
+        let r = CGFloat((val >> 16) & 0xFF) / 255.0
+        let g = CGFloat((val >> 8) & 0xFF) / 255.0
+        let b = CGFloat(val & 0xFF) / 255.0
+        return NSColor(red: r, green: g, blue: b, alpha: 1)
+    } else {
+        let r = CGFloat((val >> 24) & 0xFF) / 255.0
+        let g = CGFloat((val >> 16) & 0xFF) / 255.0
+        let b = CGFloat((val >> 8) & 0xFF) / 255.0
+        let a = CGFloat(val & 0xFF) / 255.0
+        return NSColor(red: r, green: g, blue: b, alpha: a)
+    }
+}
+
+let timeout = cfgDouble("timeout", 3600)
+let rerunCancels = cfgBool("rerunCancels", true)
+let openMenuOnStart = cfgBool("openMenuOnStart", false)
+let autoEnableOnStart = cfgBool("autoEnableOnStart", true)
+let quitShortcutSpec = cfg["quitShortcut"] ?? ""
+let toggleMenuShortcutSpec = cfg["toggleMenuShortcut"] ?? ""
+
+let indicatorText = cfg["buttonText"] ?? "ᴀʙᴄ"
+let indicatorWidth = cfgCGFloat("buttonWidth", 48)
+let indicatorHeight = cfgCGFloat("buttonHeight", 28)
+let indicatorFontSize = cfgCGFloat("buttonFontSize", 13)
+let indicatorCornerRadius = cfgCGFloat("buttonCornerRadius", 6)
+let indicatorOpacity = cfgCGFloat("buttonOpacity", 0.90)
+let indicatorEdgeOffset = cfgCGFloat("buttonEdgeOffset", 0)
+let indicatorVerticalPosition = cfgCGFloat("buttonVerticalPosition", 0.50)
+let indicatorBackgroundColor = parseColor(cfg["buttonActiveColor"], fallback: NSColor(red: 0.10, green: 0.55, blue: 0.45, alpha: 1))
+let indicatorIdleBackgroundColor = parseColor(cfg["buttonIdleColor"], fallback: NSColor(red: 0.35, green: 0.38, blue: 0.40, alpha: 1))
+let indicatorTextColor = parseColor(cfg["buttonTextColor"], fallback: NSColor(red: 1, green: 1, blue: 1, alpha: 1))
+
+let menuWidth = cfgCGFloat("menuWidth", 420)
+let menuMaxHeightRatio = cfgCGFloat("menuMaxHeightRatio", 0.68)
+let menuCornerRadius = cfgCGFloat("menuCornerRadius", 12)
+let menuOpacity = cfgCGFloat("menuOpacity", 0.96)
+let menuRowHeight = cfgCGFloat("menuRowHeight", 38)
+
+// ━━━━━━━━━━━━━━━━━━━ TOGGLE / RERUN LOCK ━━━━━━━━━━━━━━━━━━━
+
+let fd = open(
+    NSTemporaryDirectory() + "keyboard-small-character-conversion.lock",
+    O_CREAT | O_RDWR | O_NOFOLLOW, 0o600
+)
+
+guard fd >= 0 else { exit(1) }
+
+var lock = flock()
+lock.l_type = Int16(F_WRLCK)
+lock.l_whence = Int16(SEEK_SET)
+lock.l_start = 0
+lock.l_len = 0
+
+var waitAttempts = 0
+while fcntl(fd, F_SETLK, &lock) == -1 {
+    guard errno == EACCES || errno == EAGAIN else { exit(1) }
+
+    var owner = lock
+    guard fcntl(fd, F_GETLK, &owner) != -1 else { exit(1) }
+
+    if owner.l_type == Int16(F_UNLCK) { continue }
+
+    guard owner.l_pid > 0 else { exit(1) }
+    guard kill(owner.l_pid, SIGTERM) == 0 || errno == ESRCH else { exit(1) }
+
+    if rerunCancels {
+        if FileManager.default.fileExists(atPath: mappingSourceArg) {
+            try? FileManager.default.removeItem(atPath: mappingSourceArg)
+        }
+        exit(0)
+    }
+
+    waitAttempts += 1
+    if waitAttempts > 100 { exit(1) }
+    usleep(20_000)
+}
+
+// ━━━━━━━━━━━━━━━━━━━ SESSION ━━━━━━━━━━━━━━━━━━━
+
+guard timeout.isFinite, timeout > 0,
+      let session = CGSessionCopyCurrentDictionary() as? [String: Any],
+      session[kCGSessionOnConsoleKey] as? Bool == true else { exit(0) }
+
+let app = NSApplication.shared
+app.setActivationPolicy(.accessory)
+
+for notification in [
+    NSWorkspace.sessionDidResignActiveNotification,
+    NSWorkspace.willPowerOffNotification,
+    NSWorkspace.willSleepNotification,
+    NSWorkspace.screensDidSleepNotification
+] {
+    _ = NSWorkspace.shared.notificationCenter.addObserver(
+        forName: notification, object: nil, queue: .main
+    ) { _ in exit(0) }
+}
+
+_ = DistributedNotificationCenter.default().addObserver(
+    forName: Notification.Name("com.apple.screenIsLocked"),
+    object: nil, queue: .main
+) { _ in exit(0) }
+
+// ━━━━━━━━━━━━━━━━━━━ KEYBOARD SHORTCUT PARSER ━━━━━━━━━━━━━━━━━━━
+
+struct HotkeySpec {
+    let keyCode: Int64
+    let modifiers: CGEventFlags
+}
+
+let keyCodeMap: [String: Int64] = [
+    "a": 0, "s": 1, "d": 2, "f": 3, "h": 4, "g": 5, "z": 6, "x": 7, "c": 8, "v": 9,
+    "b": 11, "q": 12, "w": 13, "e": 14, "r": 15, "y": 16, "t": 17, "1": 18, "2": 19,
+    "3": 20, "4": 21, "6": 22, "5": 23, "=": 24, "9": 25, "7": 26, "-": 27, "8": 28,
+    "0": 29, "]": 30, "o": 31, "u": 32, "[": 33, "i": 34, "p": 35, "return": 36, "enter": 36,
+    "l": 37, "j": 38, "'": 39, "k": 40, ";": 41, "\\": 42, ",": 43, "/": 44, "n": 45,
+    "m": 46, ".": 47, "tab": 48, "space": 49, "`": 50, "delete": 51, "backspace": 51,
+    "esc": 53, "escape": 53, "f17": 64, "f18": 79, "f19": 80, "f20": 90,
+    "f5": 96, "f6": 97, "f7": 98, "f3": 99, "f8": 100, "f9": 101, "f11": 103,
+    "f13": 105, "f16": 106, "f14": 107, "f10": 109, "f12": 111, "f15": 113,
+    "home": 115, "pageup": 116, "forwarddelete": 117, "f4": 118, "end": 119,
+    "f2": 120, "pagedown": 121, "f1": 122, "left": 123, "right": 124, "down": 125, "up": 126
+]
+
+func parseHotkey(_ spec: String) -> HotkeySpec? {
+    let trimmed = spec.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !trimmed.isEmpty, trimmed.uppercased() != "X" else { return nil }
+
+    let parts = trimmed
+        .replacingOccurrences(of: "⌘", with: "+cmd+")
+        .replacingOccurrences(of: "⌥", with: "+opt+")
+        .replacingOccurrences(of: "⌃", with: "+ctrl+")
+        .replacingOccurrences(of: "⇧", with: "+shift+")
+        .components(separatedBy: CharacterSet(charactersIn: "+ "))
+        .map { $0.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
+        .filter { !$0.isEmpty }
+
+    var mods = CGEventFlags()
+    var key: Int64? = nil
+
+    for part in parts {
+        switch part {
+        case "cmd", "command": mods.insert(.maskCommand)
+        case "opt", "option", "alt": mods.insert(.maskAlternate)
+        case "ctrl", "control": mods.insert(.maskControl)
+        case "shift": mods.insert(.maskShift)
+        default:
+            if let kc = keyCodeMap[part] {
+                key = kc
+            }
+        }
+    }
+
+    guard let finalKey = key else { return nil }
+    return HotkeySpec(keyCode: finalKey, modifiers: mods)
+}
+
+let quitHotkey = parseHotkey(quitShortcutSpec)
+let toggleMenuHotkey = parseHotkey(toggleMenuShortcutSpec)
+let relevantModMask: CGEventFlags = [.maskCommand, .maskAlternate, .maskControl, .maskShift]
+
+// ━━━━━━━━━━━━━━━━━━━ MAPPING PARSING ━━━━━━━━━━━━━━━━━━━
+
+let rawMappings: String
+if FileManager.default.fileExists(atPath: mappingSourceArg),
+   let fileText = try? String(contentsOfFile: mappingSourceArg, encoding: .utf8) {
+    rawMappings = fileText
+    try? FileManager.default.removeItem(atPath: mappingSourceArg)
+} else {
+    rawMappings = mappingSourceArg
+}
+
+func splitAtMarker(_ text: String, _ marker: String) -> (String, String)? {
+    guard let range = text.range(of: marker) else { return nil }
+
+    let left = String(text[..<range.lowerBound])
+    let right = String(text[range.upperBound...])
+
+    if let c = marker.first,
+       marker.allSatisfy({ $0 == c }),
+       left.last == c || right.first == c {
+        return nil
+    }
+
+    return (left, right)
+}
+
+struct MappingEntry {
+    let id: Int
+    let label: String
+    let preview: String
+    let pairs: [(Character, [UniChar])]
+    let sourceChars: Set<Character>
+    var isEnabled: Bool
+}
+
+func makePreview(_ original: String, _ replacement: String, maxChars: Int = 10) -> String {
+    let oChars = Array(original)
+    let rChars = Array(replacement)
+    let oStr = oChars.count > maxChars ? String(oChars.prefix(maxChars)) + "…" : original
+    let rStr = rChars.count > maxChars ? String(rChars.prefix(maxChars)) + "…" : replacement
+    return "\(oStr) → \(rStr) (\(oChars.count))"
+}
+
+var entries = [MappingEntry]()
+
+for rawLine in rawMappings.components(separatedBy: .newlines) {
+    guard lineFilters.isEmpty || lineFilters.contains(where: { rawLine.contains($0) }) else { continue }
+
+    var cursor = rawLine.startIndex
+    var lineBlocks = [(prefix: String, body: String)]()
+
+    while cursor < rawLine.endIndex,
+          let startRange = rawLine.range(of: mappingStart, range: cursor..<rawLine.endIndex) {
+        let prefix = String(rawLine[cursor..<startRange.lowerBound])
+        let afterStart = startRange.upperBound
+        guard let endRange = rawLine.range(of: mappingEnd, range: afterStart..<rawLine.endIndex) else { break }
+        let body = String(rawLine[afterStart..<endRange.lowerBound])
+        lineBlocks.append((prefix: prefix, body: body))
+        cursor = endRange.upperBound
+    }
+
+    let trailing = cursor < rawLine.endIndex ? String(rawLine[cursor...]) : ""
+
+    for (blockIdx, block) in lineBlocks.enumerated() {
+        guard let (left, right) = splitAtMarker(block.body, mappingSeparator) else { continue }
+
+        let original = left.trimmingCharacters(in: .whitespaces)
+        let replacement = right.trimmingCharacters(in: .whitespaces)
+
+        guard !original.isEmpty, original.count == replacement.count else { continue }
+
+        var pairs = [(Character, [UniChar])]()
+        var sourceSet = Set<Character>()
+        pairs.reserveCapacity(original.count)
+        sourceSet.reserveCapacity(original.count)
+
+        for (a, b) in zip(original, replacement) {
+            pairs.append((a, Array(String(b).utf16)))
+            sourceSet.insert(a)
+        }
+
+        var rawLabel = block.prefix
+        if rawLabel.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && blockIdx == lineBlocks.count - 1 {
+            rawLabel = trailing
+        }
+        let cleanedLabel = rawLabel
+            .trimmingCharacters(in: CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: ":-—–|#•*[]()")))
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+
+        let preview = makePreview(original, replacement)
+        let finalLabel = cleanedLabel.isEmpty ? String(Array(replacement).prefix(12)) : cleanedLabel
+
+        entries.append(MappingEntry(
+            id: entries.count,
+            label: finalLabel,
+            preview: preview,
+            pairs: pairs,
+            sourceChars: sourceSet,
+            isEnabled: false
+        ))
+    }
+}
+
+guard !entries.isEmpty else {
+    NSLog("ERROR: No matching valid character mappings found.")
+    exit(1)
+}
+
+// ━━━━━━━━━━━━━━━━━━━ ACTIVE LOOKUP + CONFLICT ENGINE ━━━━━━━━━━━━━━━━━━━
+
+var asciiLookup = [[UniChar]?](repeating: nil, count: 128)
+var unicodeLookup = [Character: [UniChar]]()
+var occupiedChars = Set<Character>()
+var charOwner = [Character: String]()
+
+func rebuildActiveState() {
+    var nextAscii = [[UniChar]?](repeating: nil, count: 128)
+    var nextUnicode = [Character: [UniChar]]()
+    var nextOccupied = Set<Character>()
+    var nextOwner = [Character: String]()
+
+    for entry in entries where entry.isEnabled {
+        for (a, repUnits) in entry.pairs {
+            if let ascii = a.asciiValue, ascii < 128 {
+                nextAscii[Int(ascii)] = repUnits
+            } else {
+                nextUnicode[a] = repUnits
+            }
+            nextOccupied.insert(a)
+            if nextOwner[a] == nil {
+                nextOwner[a] = entry.label
+            }
+        }
+    }
+
+    asciiLookup = nextAscii
+    unicodeLookup = nextUnicode
+    occupiedChars = nextOccupied
+    charOwner = nextOwner
+}
+
+func blockingReason(for entry: MappingEntry) -> String? {
+    if entry.isEnabled { return nil }
+    if entry.sourceChars.isDisjoint(with: occupiedChars) { return nil }
+
+    var blockers = [String]()
+    var seen = Set<String>()
+    for ch in entry.sourceChars {
+        if let owner = charOwner[ch], !seen.contains(owner) {
+            seen.insert(owner)
+            blockers.append(owner)
+        }
+    }
+    return blockers.isEmpty ? "Conflict" : blockers.joined(separator: ", ")
+}
+
+if autoEnableOnStart {
+    var initialOccupied = Set<Character>()
+    for i in entries.indices {
+        if entries[i].sourceChars.isDisjoint(with: initialOccupied) {
+            entries[i].isEnabled = true
+            initialOccupied.formUnion(entries[i].sourceChars)
+        }
+    }
+}
+rebuildActiveState()
+
+// ━━━━━━━━━━━━━━━━━━━ FLOATING MENU UI ━━━━━━━━━━━━━━━━━━━
+
+final class FirstClickButton: NSButton {
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+}
+
+final class FlippedContentView: NSView {
+    override var isFlipped: Bool { true }
+}
+
+final class ClickableIndicatorView: NSView {
+    var onClick: (() -> Void)?
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+    override func resetCursorRects() {
+        addCursorRect(bounds, cursor: .pointingHand)
+    }
+    override func mouseDown(with event: NSEvent) {
+        onClick?()
+    }
+}
+
+final class MappingRowView: NSView {
+    let entryIndex: Int
+    var onToggle: ((Int) -> Void)?
+    private var isBlocked = false
+
+    private let dotView = NSView()
+    private let titleLabel = NSTextField(labelWithString: "")
+    private let previewLabel = NSTextField(labelWithString: "")
+    private let statusLabel = NSTextField(labelWithString: "")
+
+    init(entry: MappingEntry, width: CGFloat) {
+        self.entryIndex = entry.id
+        super.init(frame: NSRect(x: 0, y: 0, width: width, height: menuRowHeight))
+        wantsLayer = true
+        layer?.cornerRadius = 7
+
+        dotView.wantsLayer = true
+        dotView.layer?.cornerRadius = 6
+        dotView.layer?.borderWidth = 1.5
+        dotView.translatesAutoresizingMaskIntoConstraints = false
+
+        titleLabel.stringValue = entry.label
+        titleLabel.font = .systemFont(ofSize: 12.5, weight: .semibold)
+        titleLabel.lineBreakMode = .byTruncatingTail
+        titleLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        titleLabel.translatesAutoresizingMaskIntoConstraints = false
+
+        previewLabel.stringValue = entry.preview
+        previewLabel.font = .monospacedSystemFont(ofSize: 11, weight: .regular)
+        previewLabel.textColor = .secondaryLabelColor
+        previewLabel.lineBreakMode = .byTruncatingTail
+        previewLabel.translatesAutoresizingMaskIntoConstraints = false
+
+        statusLabel.font = .systemFont(ofSize: 10.5, weight: .medium)
+        statusLabel.textColor = .tertiaryLabelColor
+        statusLabel.alignment = .right
+        statusLabel.lineBreakMode = .byTruncatingTail
+        statusLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
+        statusLabel.translatesAutoresizingMaskIntoConstraints = false
+
+        addSubview(dotView)
+        addSubview(titleLabel)
+        addSubview(previewLabel)
+        addSubview(statusLabel)
+
+        NSLayoutConstraint.activate([
+            heightAnchor.constraint(equalToConstant: menuRowHeight),
+            dotView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 10),
+            dotView.centerYAnchor.constraint(equalTo: centerYAnchor),
+            dotView.widthAnchor.constraint(equalToConstant: 12),
+            dotView.heightAnchor.constraint(equalToConstant: 12),
+
+            titleLabel.leadingAnchor.constraint(equalTo: dotView.trailingAnchor, constant: 10),
+            titleLabel.topAnchor.constraint(equalTo: topAnchor, constant: 4),
+            titleLabel.trailingAnchor.constraint(lessThanOrEqualTo: statusLabel.leadingAnchor, constant: -8),
+
+            previewLabel.leadingAnchor.constraint(equalTo: titleLabel.leadingAnchor),
+            previewLabel.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -4),
+            previewLabel.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -10),
+
+            statusLabel.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -10),
+            statusLabel.centerYAnchor.constraint(equalTo: titleLabel.centerYAnchor)
+        ])
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+
+    override func resetCursorRects() {
+        addCursorRect(bounds, cursor: isBlocked ? .arrow : .pointingHand)
+    }
+
+    func update(enabled: Bool, blockedBy: String?) {
+        isBlocked = (blockedBy != nil)
+
+        if enabled {
+            alphaValue = 1.0
+            layer?.backgroundColor = indicatorBackgroundColor.withAlphaComponent(0.16).cgColor
+            dotView.layer?.backgroundColor = indicatorBackgroundColor.cgColor
+            dotView.layer?.borderColor = indicatorBackgroundColor.cgColor
+            titleLabel.textColor = .labelColor
+            statusLabel.stringValue = "ON"
+            statusLabel.textColor = indicatorBackgroundColor
+            toolTip = "Click to turn OFF"
+        } else if let blocker = blockedBy {
+            alphaValue = 0.38
+            layer?.backgroundColor = NSColor.clear.cgColor
+            dotView.layer?.backgroundColor = NSColor.clear.cgColor
+            dotView.layer?.borderColor = NSColor.tertiaryLabelColor.cgColor
+            titleLabel.textColor = .secondaryLabelColor
+            statusLabel.stringValue = "Blocked"
+            statusLabel.textColor = .tertiaryLabelColor
+            toolTip = "Unavailable — overlaps active mapping: \(blocker)"
+        } else {
+            alphaValue = 1.0
+            layer?.backgroundColor = NSColor.clear.cgColor
+            dotView.layer?.backgroundColor = NSColor.clear.cgColor
+            dotView.layer?.borderColor = NSColor.secondaryLabelColor.cgColor
+            titleLabel.textColor = .labelColor
+            statusLabel.stringValue = ""
+            toolTip = "Click to turn ON"
+        }
+
+        window?.invalidateCursorRects(for: self)
+    }
+
+    override func mouseDown(with event: NSEvent) {
+        guard !isBlocked else { return }
+        onToggle?(entryIndex)
+    }
+}
+
+final class MappingMenuController: NSObject {
+    let panel: NSPanel
+    private let headerTitle = NSTextField(labelWithString: "")
+    private let scrollView = NSScrollView()
+    private let docView = FlippedContentView()
+    private var rowViews = [MappingRowView]()
+    private var globalMouseMonitor: Any?
+    private var localKeyMonitor: Any?
+    private let onStateChanged: () -> Void
+    private weak var anchorWindow: NSWindow?
+
+    init(anchorWindow: NSWindow, onStateChanged: @escaping () -> Void) {
+        self.anchorWindow = anchorWindow
+        self.onStateChanged = onStateChanged
+
+        let initialRect = NSRect(x: 0, y: 0, width: menuWidth, height: 240)
+        panel = NSPanel(
+            contentRect: initialRect,
+            styleMask: [.borderless, .nonactivatingPanel],
+            backing: .buffered,
+            defer: false
+        )
+        super.init()
+
+        panel.level = .statusBar
+        panel.isOpaque = false
+        panel.backgroundColor = .clear
+        panel.alphaValue = menuOpacity
+        panel.hasShadow = true
+        panel.hidesOnDeactivate = false
+        panel.isMovableByWindowBackground = true
+        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
+
+        let bg = NSVisualEffectView(frame: initialRect)
+        bg.material = .hudWindow
+        bg.blendingMode = .behindWindow
+        bg.state = .active
+        bg.wantsLayer = true
+        bg.layer?.cornerRadius = menuCornerRadius
+        bg.layer?.masksToBounds = true
+        bg.layer?.borderWidth = 1
+        bg.layer?.borderColor = NSColor.separatorColor.withAlphaComponent(0.35).cgColor
+        panel.contentView = bg
+
+        let header = NSView()
+        header.translatesAutoresizingMaskIntoConstraints = false
+
+        headerTitle.font = .systemFont(ofSize: 12.5, weight: .semibold)
+        headerTitle.textColor = .labelColor
+        headerTitle.translatesAutoresizingMaskIntoConstraints = false
+
+        let clearBtn = FirstClickButton(title: "All Off", target: self, action: #selector(turnAllOff))
+        clearBtn.bezelStyle = .inline
+        clearBtn.font = .systemFont(ofSize: 11, weight: .medium)
+        clearBtn.translatesAutoresizingMaskIntoConstraints = false
+
+        let quitBtn = FirstClickButton(title: "Quit", target: self, action: #selector(quitApp))
+        quitBtn.bezelStyle = .inline
+        quitBtn.font = .systemFont(ofSize: 11, weight: .medium)
+        quitBtn.translatesAutoresizingMaskIntoConstraints = false
+
+        let closeBtn = FirstClickButton(title: "✕", target: self, action: #selector(closeMenu))
+        closeBtn.bezelStyle = .inline
+        closeBtn.font = .systemFont(ofSize: 11, weight: .semibold)
+        closeBtn.translatesAutoresizingMaskIntoConstraints = false
+
+        header.addSubview(headerTitle)
+        header.addSubview(clearBtn)
+        header.addSubview(quitBtn)
+        header.addSubview(closeBtn)
+
+        let divider = NSView()
+        divider.wantsLayer = true
+        divider.layer?.backgroundColor = NSColor.separatorColor.withAlphaComponent(0.3).cgColor
+        divider.translatesAutoresizingMaskIntoConstraints = false
+
+        scrollView.hasVerticalScroller = true
+        scrollView.drawsBackground = false
+        scrollView.borderType = .noBorder
+        scrollView.autohidesScrollers = true
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+
+        let innerWidth = menuWidth - 20
+        var y: CGFloat = 6
+        for entry in entries {
+            let row = MappingRowView(entry: entry, width: innerWidth)
+            row.frame = NSRect(x: 10, y: y, width: innerWidth, height: menuRowHeight)
+            row.onToggle = { [weak self] idx in
+                self?.toggleEntry(at: idx)
+            }
+            docView.addSubview(row)
+            rowViews.append(row)
+            y += menuRowHeight + 4
+        }
+        docView.frame = NSRect(x: 0, y: 0, width: menuWidth, height: y + 4)
+        scrollView.documentView = docView
+
+        bg.addSubview(header)
+        bg.addSubview(divider)
+        bg.addSubview(scrollView)
+
+        NSLayoutConstraint.activate([
+            header.topAnchor.constraint(equalTo: bg.topAnchor),
+            header.leadingAnchor.constraint(equalTo: bg.leadingAnchor),
+            header.trailingAnchor.constraint(equalTo: bg.trailingAnchor),
+            header.heightAnchor.constraint(equalToConstant: 38),
+
+            headerTitle.leadingAnchor.constraint(equalTo: header.leadingAnchor, constant: 14),
+            headerTitle.centerYAnchor.constraint(equalTo: header.centerYAnchor),
+
+            closeBtn.trailingAnchor.constraint(equalTo: header.trailingAnchor, constant: -10),
+            closeBtn.centerYAnchor.constraint(equalTo: header.centerYAnchor),
+
+            quitBtn.trailingAnchor.constraint(equalTo: closeBtn.leadingAnchor, constant: -6),
+            quitBtn.centerYAnchor.constraint(equalTo: header.centerYAnchor),
+
+            clearBtn.trailingAnchor.constraint(equalTo: quitBtn.leadingAnchor, constant: -6),
+            clearBtn.centerYAnchor.constraint(equalTo: header.centerYAnchor),
+
+            divider.topAnchor.constraint(equalTo: header.bottomAnchor),
+            divider.leadingAnchor.constraint(equalTo: bg.leadingAnchor),
+            divider.trailingAnchor.constraint(equalTo: bg.trailingAnchor),
+            divider.heightAnchor.constraint(equalToConstant: 1),
+
+            scrollView.topAnchor.constraint(equalTo: divider.bottomAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: bg.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: bg.trailingAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: bg.bottomAnchor)
+        ])
+
+        refreshUI()
+    }
+
+    func toggleVisibility() {
+        if panel.isVisible {
+            closeMenu()
+        } else {
+            openMenu()
+        }
+    }
+
+    func openMenu() {
+        refreshUI()
+        let screen = NSScreen.screens.first(where: { NSMouseInRect(NSEvent.mouseLocation, $0.frame, false) })
+            ?? NSScreen.main
+            ?? NSScreen.screens.first
+
+        if let frame = screen?.visibleFrame {
+            let maxH = max(160, frame.height * min(max(menuMaxHeightRatio, 0.25), 0.90))
+            let desiredH = min(maxH, 39 + docView.frame.height + 6)
+            let rect = NSRect(
+                x: frame.midX - menuWidth / 2,
+                y: frame.midY - desiredH / 2,
+                width: menuWidth,
+                height: desiredH
+            )
+            panel.setFrame(rect, display: true)
+        }
+
+        panel.orderFrontRegardless()
+        installDismissMonitors()
+    }
+
+    @objc func closeMenu() {
+        panel.orderOut(nil)
+        removeDismissMonitors()
+    }
+
+    @objc private func turnAllOff() {
+        for i in entries.indices {
+            entries[i].isEnabled = false
+        }
+        rebuildActiveState()
+        refreshUI()
+        onStateChanged()
+    }
+
+    @objc private func quitApp() {
+        exit(0)
+    }
+
+    private func toggleEntry(at index: Int) {
+        guard entries.indices.contains(index) else { return }
+
+        if entries[index].isEnabled {
+            entries[index].isEnabled = false
+        } else {
+            guard entries[index].sourceChars.isDisjoint(with: occupiedChars) else {
+                refreshUI()
+                return
+            }
+            entries[index].isEnabled = true
+        }
+
+        rebuildActiveState()
+        refreshUI()
+        onStateChanged()
+    }
+
+    func refreshUI() {
+        let activeCount = entries.reduce(0) { $0 + ($1.isEnabled ? 1 : 0) }
+        headerTitle.stringValue = "Mappings (\(activeCount)/\(entries.count) active)"
+
+        for i in entries.indices {
+            let entry = entries[i]
+            let blocker = blockingReason(for: entry)
+            rowViews[i].update(enabled: entry.isEnabled, blockedBy: blocker)
+        }
+    }
+
+    private func installDismissMonitors() {
+        removeDismissMonitors()
+        globalMouseMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
+            guard let self = self, self.panel.isVisible else { return }
+            let loc = NSEvent.mouseLocation
+            if self.panel.frame.contains(loc) { return }
+            if let anchor = self.anchorWindow, anchor.frame.contains(loc) { return }
+            self.closeMenu()
+        }
+        localKeyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+            if event.keyCode == 53, let self = self, self.panel.isVisible {
+                self.closeMenu()
+                return nil
+            }
+            return event
+        }
+    }
+
+    private func removeDismissMonitors() {
+        if let m = globalMouseMonitor {
+            NSEvent.removeMonitor(m)
+            globalMouseMonitor = nil
+        }
+        if let m = localKeyMonitor {
+            NSEvent.removeMonitor(m)
+            localKeyMonitor = nil
+        }
+    }
+}
+
+// ━━━━━━━━━━━━━━━━━━━ INDICATOR (RIGHT-SIDE MENU BUTTON) ━━━━━━━━━━━━━━━━━━━
+
+let bounds = NSRect(x: 0, y: 0, width: indicatorWidth, height: indicatorHeight)
+
+let indicator = NSPanel(
+    contentRect: bounds,
+    styleMask: [.borderless, .nonactivatingPanel],
+    backing: .buffered,
+    defer: false
+)
+
+indicator.level = .statusBar
+indicator.isOpaque = false
+indicator.backgroundColor = .clear
+indicator.alphaValue = indicatorOpacity
+indicator.hasShadow = false
+indicator.hidesOnDeactivate = false
+indicator.ignoresMouseEvents = false
+indicator.isMovable = false
+indicator.collectionBehavior = [
+    .canJoinAllSpaces, .fullScreenAuxiliary,
+    .stationary, .ignoresCycle
+]
+
+let background = ClickableIndicatorView(frame: bounds)
+background.wantsLayer = true
+background.layer?.cornerRadius = indicatorCornerRadius
+background.layer?.masksToBounds = true
+indicator.contentView = background
+
+let label = NSTextField(labelWithString: indicatorText)
+label.font = .systemFont(ofSize: indicatorFontSize, weight: .semibold)
+label.textColor = indicatorTextColor
+label.alignment = .center
+label.translatesAutoresizingMaskIntoConstraints = false
+
+background.addSubview(label)
+
+NSLayoutConstraint.activate([
+    label.centerXAnchor.constraint(equalTo: background.centerXAnchor),
+    label.centerYAnchor.constraint(equalTo: background.centerYAnchor)
+])
+
+func updateIndicatorAppearance() {
+    let anyActive = entries.contains(where: { $0.isEnabled })
+    background.layer?.backgroundColor = (anyActive ? indicatorBackgroundColor : indicatorIdleBackgroundColor).cgColor
+}
+
+let menuController = MappingMenuController(anchorWindow: indicator) {
+    updateIndicatorAppearance()
+}
+
+background.onClick = {
+    menuController.toggleVisibility()
+}
+
+updateIndicatorAppearance()
+
+func positionIndicator() {
+    guard let frame = NSScreen.screens.first?.frame else { return }
+
+    let clamped = min(max(indicatorVerticalPosition, 0), 1)
+    indicator.setFrameOrigin(NSPoint(
+        x: frame.maxX - indicatorWidth - indicatorEdgeOffset,
+        y: frame.maxY - indicatorHeight - (frame.height - indicatorHeight) * clamped
+    ))
+}
+
+positionIndicator()
+
+_ = NotificationCenter.default.addObserver(
+    forName: NSApplication.didChangeScreenParametersNotification,
+    object: nil, queue: .main
+) { _ in positionIndicator() }
+
+indicator.orderFrontRegardless()
+
+// ━━━━━━━━━━━━━━━━━━━ LISTENER (SHORTCUTS + ZERO-ALLOC HOT PATH) ━━━━━━━━━━━━━━━━━━━
+
+var tap: CFMachPort?
+let tapBuffer = UnsafeMutablePointer<UniChar>.allocate(capacity: 32)
+
+let callback: CGEventTapCallBack = { _, type, event, _ in
+    if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
+        if let tap = tap { CGEvent.tapEnable(tap: tap, enable: true) }
+        return Unmanaged.passUnretained(event)
+    }
+
+    let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
+    let mods = event.flags.intersection(relevantModMask)
+
+    if let qh = quitHotkey, keyCode == qh.keyCode, mods == qh.modifiers {
+        DispatchQueue.main.async { exit(0) }
+        return nil
+    }
+
+    if let th = toggleMenuHotkey, keyCode == th.keyCode, mods == th.modifiers {
+        DispatchQueue.main.async { menuController.toggleVisibility() }
+        return nil
+    }
+
+    if !event.flags.intersection([.maskControl, .maskAlternate, .maskCommand]).isEmpty {
+        return Unmanaged.passUnretained(event)
+    }
+
+    var length = 0
+    event.keyboardGetUnicodeString(
+        maxStringLength: 32,
+        actualStringLength: &length,
+        unicodeString: tapBuffer
+    )
+
+    guard length > 0 else { return Unmanaged.passUnretained(event) }
+
+    if length == 1 {
+        let unit = tapBuffer[0]
+        if unit < 128, let rep = asciiLookup[Int(unit)] {
+            if rep.count != 1 || rep[0] != unit {
+                rep.withUnsafeBufferPointer {
+                    event.keyboardSetUnicodeString(stringLength: $0.count, unicodeString: $0.baseAddress)
+                }
+            }
+            return Unmanaged.passUnretained(event)
+        }
+    }
+
+    if !unicodeLookup.isEmpty {
+        let text = String(decoding: UnsafeBufferPointer(start: tapBuffer, count: length), as: UTF16.self)
+        if text.count == 1, let ch = text.first, let rep = unicodeLookup[ch] {
+            rep.withUnsafeBufferPointer {
+                event.keyboardSetUnicodeString(stringLength: $0.count, unicodeString: $0.baseAddress)
+            }
+        }
+    }
+
+    return Unmanaged.passUnretained(event)
+}
+
+tap = CGEvent.tapCreate(
+    tap: .cgSessionEventTap,
+    place: .headInsertEventTap,
+    options: .defaultTap,
+    eventsOfInterest: 1 << CGEventType.keyDown.rawValue,
+    callback: callback,
+    userInfo: nil
+)
+
+guard let activeTap = tap else {
+    _ = AXIsProcessTrustedWithOptions([
+        kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true
+    ] as CFDictionary)
+    exit(1)
+}
+
+CFRunLoopAddSource(
+    CFRunLoopGetCurrent(),
+    CFMachPortCreateRunLoopSource(nil, activeTap, 0),
+    .commonModes
+)
+
+CGEvent.tapEnable(tap: activeTap, enable: true)
+
+if openMenuOnStart {
+    DispatchQueue.main.async { menuController.openMenu() }
+}
+
+// ━━━━━━━━━━━━━━━━━━━ RUN + AUTO-EXIT ━━━━━━━━━━━━━━━━━━━
+
+DispatchQueue.main.asyncAfter(deadline: .now() + timeout) { exit(0) }
+
+app.run()
+SWIFT
+)
+
+ch=$(printf '%s' "$sc" | /usr/bin/shasum -a 256)
+
+if [[ ! -x "$bn" ]] || [[ ! -f "$hf" ]] || [[ "$(<"$hf")" != "$ch" ]]; then
+    mkdir -p "$bd" "$ap/Contents/MacOS"
+    bl=$(mktemp -d "$bd/build.XXXXXX")
+    trap 'rm -rf -- "$bl"' EXIT
+
+    printf '%s\n' "$sc" > "$bl/main.swift"
+
+    cat > "$ap/Contents/Info.plist" <<'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>local.characterconversion</string>
+    <key>CFBundleName</key>
+    <string>Character Conversion</string>
+    <key>CFBundleExecutable</key>
+    <string>CharacterConversion</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSUIElement</key>
+    <true/>
+</dict>
+</plist>
+PLIST
+
+    /usr/bin/swiftc -O -swift-version 5 "$bl/main.swift" -o "$bl/CharacterConversion"
+    mv -f "$bl/CharacterConversion" "$bn"
+    /usr/bin/codesign --force --sign - "$ap"
+    printf '%s' "$ch" > "$hf"
+fi
+
+"$bn" "$lf" "$mb" "$sp" "$me" "$mf" "$cf" >/dev/null 2>&1 &!
+
+━━━━━━━━━━━━━━━━━━━EOF.1.━━━━━━━━━━━━━━━━━━━
+
+
+# ≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡ +++ TECHNICAL DOC +++ ≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+
+# ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄
+# Macro : ★★★ FULL-KEYBOARD-SWITCH (Floating Mapping Menu + Global Shortcuts) ★★★
+# ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄ ┄┄┄┄┄
+
+# ADDITIONAL INFORMATION:
+## ⸺ MappingSources : 1 per line OR separated by ╏ (E.G. CBoard╏KMv=MyMaps╏/path/file.txt╏/path/folder╏⎣012:::::₀₁₂⎤). Legacy $MapFromClipboard, $KMVAR_Name, $MappingSourcePath=... also supported.
+## ⸺ LinesToMapContain : X = take all. Otherwise 1 per line OR separated by ╏.
+## ⸺ QuitShortcut / ToggleMenuShortcut : X = disabled. Supports Cmd/Opt/Alt/Ctrl/Shift/⌘/⌥/⌃/⇧ + A–Z, 0–9, F1–F20, Space, Esc, Tab, Return, Delete, Arrows, punctuation (E.G. Ctrl+Opt+Cmd+Q).
+## ⸺ RerunCancels : Yes = rerunning stops active instance and exits | No = rerunning restarts with new sources/config.
+## ⸺ AutoEnableOnStart : Yes = enables non-conflicting mappings in source order | No = all mappings start OFF.
+## ⸺ ButtonVerticalPosition : Range 0.00 (TOP) – 1.00 (BOTTOM).
+## ⸺ ButtonOpacity / MenuOpacity : Range 0.00 – 1.00.
+## ⸺ ButtonActiveColor / ButtonIdleColor / ButtonTextColor : 6- or 8-digit hex (E.G. #1A8C73).
+
+# PURPOSE + NON-OBVIOUS APPROACH:
+# Runtime config and resolved mappings are passed to the compiled Swift binary via temp files (unlinked immediately on read), so editing any top var requires zero Swift recompilation.
+# Global shortcuts are intercepted inside CGEventTap by hardware keyCode + modifier mask before the modifier-bypass check, working regardless of active keyboard layout or active character mappings.
+# Conflict engine rebuilds occupiedChars and UTF-16 lookup tables from scratch on every toggle, eliminating stale greyed-out states.
+
+# REQUIRED DEPENDENCIES:
+# macOS (AppKit, ApplicationServices, swiftc, codesign, shasum, pbpaste), macOS Accessibility permission.
+
+# OS:
+# macOS only.
+
+# EXTERNAL DATA TRANSFERS:
+# None. 100% local.
+
+# ERROR HANDLING + RECOVERY:
+# Missing/unreadable files or empty KM vars in multi-source MappingSources are skipped without aborting valid sources. Invalid shortcut specs safely disable that shortcut.
+
+# LIMITATIONS:
+# Requires macOS Accessibility permission for CGEventTap. Untested on live macOS runtime in this Linux sandbox.
+
+# PROBLEMS ENCOUNTERED + SOLUTIONS:
+# Baking UI/shortcut settings into main.swift forced recompilation on every config tweak -> moved all settings into a runtime key=value temp file read at launch.
+# Global shortcuts could be blocked if checked after the modifier-bypass guard -> placed hotkey matching before the modifier-bypass check and consumed matched events by returning nil.
+
+
+# ≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡ +++ VAR CLASSIFICATION SYSTEM +++ ≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+
+# 1 = OBLIGATION-LVL
+# - must = MANDATORY/CONDITIONAL | optional = OPTIONAL
+# 2 = DIRECTION
+# - INPUT = INPUT | OUTPUT = OUTPUT
+# 3 = SOFTWARE-PARENT-ITEM-DESCRIPTOR
+# - APP = APP | URL = URL | File = File | CONTAINER = CONTAINER-ITEM (E.G. FOLDER, .BUNDLE, ZIP, ETC )
+# 4 = SOFTWARE-CHILD-ITEM-DESCRIPTOR
+# - txt = TXT | csv = CSV | zip = ZIP | AnyContainer = ANY CONTAINER ITEM (E.G. FOLDER, .BUNDLE, ZIP, ETC) | AnyTextFile = ANY TEXT File (E.G. TXT, CSV, MD, ETC)
+# 5 = DEFAULT-LOCATION (IF ONE WOULD KEEP THAT VAR/CONTAINER EMPTY, THEN THIS WLD BE THE DEFAULT LOCATION)
+# - homeD = Home-Folder | downloadsD = Downloads-Folder | desktopD = Desktop-Folder
+# 6 = SOURCE-TYPE (SOURCE FOR THIS CONTAINER/VAR, WHAT TYPES ARE BASICALLY ALLOWED (E.G. WHERE DOES IT GET THAT THING IT NEEDS FROM LIKE THE NUMBER OR THE YES/NO)) (USUALLY IF NO REAL REASON AGAINST, EVERY SINGLE ONE OF THOSE HAS TO BE POSSIBLE)
+# hereDirect = CAN ADD THE THING THIS CONTAINER/VAR NEEDS RIGHT HERE | path = FROM PATH | KMv = FROM KM-VAR | CBoard = FROM CLIPBOARD
+# 7 = AMOUNT CAN/MUST BE ADDED TO THIS VAR/CONTAINER
+# - OnlyOne = ONE | MultiOK  = CAN BUT NOT MUST ADD MULTIPLE | onlyMulti = MUST ADD MULTIPLE
+# 8 = FLEXIBILITY
+# - Static = STATIC (E.G. VAR can take only specified Items) | Dynam = DYNAMIC (E.G. VAR can take Any Item that makes Sense, like any Path)
+# 9 = OPTIONS
+# - YesNo = IF CAN ADD OPTIONS "Yes/No" THEN THIS IS PART OF VAR/CONTAINER NAME
